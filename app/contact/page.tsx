@@ -1,0 +1,243 @@
+import Navbar from "@/components/navbar"
+import Footer from "@/components/footer"
+import { ThemeToggle } from "@/components/theme-toggle"
+import Image from "next/image"
+import { Phone, Mail, Clock, MapPin, Send, Building, FileText } from "lucide-react"
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { Textarea } from "@/components/ui/textarea"
+import { Label } from "@/components/ui/label"
+import { Card, CardContent } from "@/components/ui/card"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+
+export default function ContactPage() {
+  const contactInfo = [
+    {
+      icon: <Phone className="h-5 w-5" />,
+      title: "Phone",
+      details: "(+243) 851 892 590",
+    },
+    {
+      icon: <Mail className="h-5 w-5" />,
+      title: "Email",
+      details: "info@dtlinternationalsarl.com",
+    },
+    {
+      icon: <Clock className="h-5 w-5" />,
+      title: "Working Hours",
+      details: "Monday to Saturday, 9:00 AM – 6:00 PM",
+    },
+    {
+      icon: <Building className="h-5 w-5" />,
+      title: "Headquarters",
+      details: "Sub-Saharan Africa",
+    },
+  ]
+
+  return (
+    <main className="min-h-screen bg-background">
+      <div className="fixed bottom-4 right-4 z-50">
+        <ThemeToggle />
+      </div>
+      <Navbar />
+
+      {/* Hero Section */}
+      <section className="relative pt-32 pb-20">
+        <div className="absolute inset-0 z-0">
+          <Image
+            src="https://images.unsplash.com/photo-1568992687947-868a62a9f521?auto=format&fit=crop&q=80&w=1920"
+            alt="Contact Background"
+            fill
+            className="object-cover"
+          />
+          <div className="absolute inset-0 bg-background/80 dark:bg-background/90" />
+        </div>
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="max-w-3xl mx-auto text-center">
+            <h1 className="text-4xl md:text-5xl font-bold mb-6">Contact Us</h1>
+            <p className="text-xl text-muted-foreground">
+              Get in touch with our team to discuss your logistics needs or request a quote.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Contact Information */}
+      <section className="py-20">
+        <div className="container mx-auto px-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+            {contactInfo.map((item, index) => (
+              <Card key={index} className="border border-border">
+                <CardContent className="p-6 flex flex-col items-center text-center">
+                  <div className="bg-primary/10 p-4 rounded-full text-primary mb-4">{item.icon}</div>
+                  <h3 className="font-semibold text-lg mb-2">{item.title}</h3>
+                  <p className="text-muted-foreground">{item.details}</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+            {/* Contact Form */}
+            <div>
+              <h2 className="text-2xl font-bold mb-6">Send Us a Message</h2>
+              <form className="space-y-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="space-y-2">
+                    <Label htmlFor="firstName">First Name</Label>
+                    <Input id="firstName" placeholder="John" required />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="lastName">Last Name</Label>
+                    <Input id="lastName" placeholder="Doe" required />
+                  </div>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="space-y-2">
+                    <Label htmlFor="email">Email</Label>
+                    <Input id="email" type="email" placeholder="john@example.com" required />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="phone">Phone</Label>
+                    <Input id="phone" placeholder="+1 (555) 000-0000" />
+                  </div>
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="company">Company</Label>
+                  <Input id="company" placeholder="Your Company Name" />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="service">Service of Interest</Label>
+                  <Select>
+                    <SelectTrigger>
+                      <SelectValue placeholder="Select a service" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="warehousing">Warehousing</SelectItem>
+                      <SelectItem value="freight">International Freight Forwarding</SelectItem>
+                      <SelectItem value="customs">Customs Clearing & Consulting</SelectItem>
+                      <SelectItem value="transport">Transport Solutions</SelectItem>
+                      <SelectItem value="project">Project Cargo</SelectItem>
+                      <SelectItem value="supply">Supply Chain Management</SelectItem>
+                      <SelectItem value="other">Other</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="message">Message</Label>
+                  <Textarea
+                    id="message"
+                    placeholder="Please provide details about your logistics needs..."
+                    rows={5}
+                    required
+                  />
+                </div>
+                <Button type="submit" className="w-full bg-primary hover:bg-primary/90">
+                  Send Message <Send className="ml-2 h-4 w-4" />
+                </Button>
+              </form>
+            </div>
+
+            {/* Map and Office Info */}
+            <div>
+              <h2 className="text-2xl font-bold mb-6">Our Location</h2>
+              <div className="bg-card rounded-xl overflow-hidden border border-border mb-8">
+                <div className="aspect-video relative">
+                  <Image
+                    src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&q=80&w=1920"
+                    alt="DTL International Location Map"
+                    fill
+                    className="object-cover"
+                  />
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <div className="bg-primary text-white p-3 rounded-full">
+                      <MapPin className="h-6 w-6" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="bg-card rounded-xl border border-border p-6 mb-8">
+                <h3 className="text-xl font-semibold mb-4">Request a Quote</h3>
+                <p className="text-muted-foreground mb-6">
+                  Need a detailed quote for your logistics requirements? Fill out our comprehensive quote request form.
+                </p>
+                <Button className="w-full" variant="outline">
+                  <FileText className="mr-2 h-4 w-4" /> Request Detailed Quote
+                </Button>
+              </div>
+
+              <div className="bg-primary/10 rounded-xl p-6">
+                <h3 className="text-xl font-semibold mb-4">Emergency Contact</h3>
+                <p className="text-muted-foreground mb-4">
+                  For urgent logistics matters requiring immediate attention, please contact our 24/7 emergency response
+                  team.
+                </p>
+                <div className="flex items-center">
+                  <Phone className="h-5 w-5 mr-3 text-primary" />
+                  <span className="font-semibold">(+243) 851 892 590</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Offices Section */}
+      <section className="py-20 bg-muted/30">
+        <div className="container mx-auto px-4">
+          <h2 className="text-3xl font-bold mb-12 text-center">Our Regional Offices</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {[
+              {
+                city: "Kinshasa",
+                country: "Democratic Republic of Congo",
+                address: "123 Main Street, Business District",
+                image: "https://images.unsplash.com/photo-1516496636080-14fb876e029d?auto=format&fit=crop&q=80&w=1288",
+              },
+              {
+                city: "Johannesburg",
+                country: "South Africa",
+                address: "456 Commerce Avenue, Sandton",
+                image: "https://images.unsplash.com/photo-1577948000111-9c970dfe3743?auto=format&fit=crop&q=80&w=1288",
+              },
+              {
+                city: "Dar es Salaam",
+                country: "Tanzania",
+                address: "789 Harbor Road, City Center",
+                image: "https://images.unsplash.com/photo-1489392191049-fc10c97e64b6?auto=format&fit=crop&q=80&w=1288",
+              },
+            ].map((office, index) => (
+              <div key={index} className="bg-card rounded-xl overflow-hidden border border-border">
+                <div className="relative h-48">
+                  <Image src={office.image || "/placeholder.svg"} alt={office.city} fill className="object-cover" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent" />
+                  <div className="absolute bottom-4 left-4">
+                    <h3 className="text-xl font-semibold text-white">{office.city}</h3>
+                    <p className="text-white/80">{office.country}</p>
+                  </div>
+                </div>
+                <div className="p-6">
+                  <div className="flex items-start mb-4">
+                    <MapPin className="h-5 w-5 mr-3 text-primary flex-shrink-0 mt-0.5" />
+                    <p className="text-muted-foreground">{office.address}</p>
+                  </div>
+                  <div className="flex items-center mb-4">
+                    <Phone className="h-5 w-5 mr-3 text-primary" />
+                    <p className="text-muted-foreground">(+243) 851 892 590</p>
+                  </div>
+                  <div className="flex items-center">
+                    <Mail className="h-5 w-5 mr-3 text-primary" />
+                    <p className="text-muted-foreground">info@dtlinternationalsarl.com</p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <Footer />
+    </main>
+  )
+}
