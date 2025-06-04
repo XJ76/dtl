@@ -105,6 +105,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/training" className="text-muted-foreground hover:text-primary transition-colors">
+                  Training
+                </Link>
+              </li>
+              <li>
                 <Link href="/projects" className="text-muted-foreground hover:text-primary transition-colors">
                   Projects
                 </Link>
