@@ -1,3 +1,5 @@
+"use client"
+
 import Image from "next/image"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
@@ -20,6 +22,7 @@ import {
 import Link from "next/link"
 import Navbar from "@/components/navbar"
 import Footer from "@/components/footer"
+import { ScrollButton } from "@/components/scroll-button"
 
 export default function TrainingPage() {
   const trainingPrograms = [
@@ -98,20 +101,29 @@ export default function TrainingPage() {
             conference facilities
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" className="bg-white text-primary hover:bg-white/90">
-              <Calendar className="mr-2 h-5 w-5" />
+            <ScrollButton
+              targetId="programs"
+              icon={Calendar}
+              size="lg"
+              className="bg-white text-primary hover:bg-white/90"
+            >
               View Programs
-            </Button>
-            <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-primary">
-              <Phone className="mr-2 h-5 w-5" />
+            </ScrollButton>
+            <ScrollButton
+              targetId="contact"
+              icon={Phone}
+              size="lg"
+              variant="outline"
+              className="border-white text-white hover:bg-white hover:text-primary"
+            >
               Contact Training Team
-            </Button>
+            </ScrollButton>
           </div>
         </div>
       </section>
 
       {/* Training Programs Section */}
-      <section className="py-20 bg-background">
+      <section id="programs" className="py-20 bg-background">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-bold mb-4">Our Training Programs</h2>
@@ -226,7 +238,7 @@ export default function TrainingPage() {
       </section>
 
       {/* Contact Section */}
-      <section className="py-20 bg-background">
+      <section id="contact" className="py-20 bg-background">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
             <div className="text-center mb-12">
