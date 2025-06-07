@@ -1,28 +1,35 @@
 "use client"
 
-import Image from "next/image"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import { Separator } from "@/components/ui/separator"
 import {
-  GraduationCap,
-  Users,
   Award,
+  BookOpen,
+  Building,
+  Calendar,
+  Droplets,
+  GraduationCap,
+  Lightbulb,
   MapPin,
   Phone,
-  Calendar,
-  BookOpen,
-  Lightbulb,
-  Droplets,
-  Zap,
-  Building,
   UserCheck,
-} from "lucide-react"
-import Link from "next/link"
-import Navbar from "@/components/navbar"
-import Footer from "@/components/footer"
-import { ScrollButton } from "@/components/scroll-button"
+  Users,
+  Zap,
+} from 'lucide-react';
+import Image from 'next/image';
+import Link from 'next/link';
+
+import Footer from '@/components/footer';
+import Navbar from '@/components/navbar';
+import { ScrollButton } from '@/components/scroll-button';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
+import { Separator } from '@/components/ui/separator';
 
 export default function TrainingPage() {
   const trainingPrograms = [
@@ -65,12 +72,12 @@ export default function TrainingPage() {
     {
       title: "Water Scarcity and Conservation Workshop",
       description:
-        "Currently running in Namibia - addressing water management challenges and sustainable conservation strategies.",
+        "Not yet running but scheduled to run for August - addressing water management challenges and sustainable conservation strategies.",
       icon: Droplets,
       category: "Environmental",
       duration: "4 Days",
       level: "All Levels",
-      status: "Currently Active in Namibia",
+      status: "Scheduled for August",
     },
   ]
 
@@ -188,12 +195,12 @@ export default function TrainingPage() {
         </div>
       </section>
 
-      {/* Training Coordinator Section */}
+      {/* HOD Training Section */}
       <section className="py-20 bg-muted/50">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
             <div className="text-center mb-12">
-              <h2 className="text-3xl md:text-4xl font-bold mb-4">Meet Our Training Coordinator</h2>
+              <h2 className="text-3xl md:text-4xl font-bold mb-4">Meet Our HOD Training</h2>
               <p className="text-xl text-muted-foreground">
                 Leading our department in delivering high-quality training programs
               </p>
@@ -203,8 +210,8 @@ export default function TrainingPage() {
               <div className="md:flex">
                 <div className="md:w-1/3 relative h-64 md:h-auto">
                   <Image
-                    src="/images/logistics-team.jpg"
-                    alt="Ruth Mutale - Training Coordinator"
+                    src="/images/ruth.jpg"
+                    alt="Ruth Mutale - Head of Training Department"
                     fill
                     className="object-cover"
                   />
@@ -215,20 +222,22 @@ export default function TrainingPage() {
                     <UserCheck className="h-8 w-8 text-primary mr-3" />
                     <div>
                       <h3 className="text-2xl font-bold">Ruth Mutale</h3>
-                      <p className="text-lg text-primary font-semibold">Training Coordinator</p>
+                      <p className="text-lg text-primary font-semibold">Head of Training Department</p>
+                      <p className="text-md text-muted-foreground">DTL International</p>
                     </div>
                   </div>
+                  <p className="text-muted-foreground mb-4 leading-relaxed">
+                    As a seasoned training professional, Ruth has spent 9 years honing her skills in designing and delivering impactful training programs. She currently leads the training department at DTL International, where she oversees the development and implementation of training initiatives.
+                  </p>
                   <p className="text-muted-foreground mb-6 leading-relaxed">
-                    Ruth Mutale brings excellent experience in training and professional development to our team. With
-                    her extensive background in educational program management and industry expertise, she leads our
-                    department in delivering high-quality training programs that meet the evolving needs of
-                    professionals across various sectors.
+                    <span className="font-semibold">Experience:</span> 9 years in training and conferencing<br />
+                    <span className="font-semibold">Expertise:</span> Training, conferencing, capacity building, and development
                   </p>
                   <div className="flex flex-wrap gap-2">
-                    <Badge className="bg-primary/10 text-primary">Training Management</Badge>
-                    <Badge className="bg-primary/10 text-primary">Program Development</Badge>
-                    <Badge className="bg-primary/10 text-primary">Professional Development</Badge>
-                    <Badge className="bg-primary/10 text-primary">Industry Expertise</Badge>
+                    <Badge className="bg-primary/10 text-primary">Training</Badge>
+                    <Badge className="bg-primary/10 text-primary">Conferencing</Badge>
+                    <Badge className="bg-primary/10 text-primary">Capacity Building</Badge>
+                    <Badge className="bg-primary/10 text-primary">Development</Badge>
                   </div>
                 </div>
               </div>
