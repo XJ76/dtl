@@ -1,6 +1,13 @@
-import Link from "next/link"
-import Image from "next/image"
-import { Facebook, Twitter, Instagram, Linkedin, Mail, Phone } from "lucide-react"
+import {
+  Facebook,
+  Instagram,
+  Linkedin,
+  Mail,
+  Phone,
+  Twitter,
+} from 'lucide-react';
+import Image from 'next/image';
+import Link from 'next/link';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear()
@@ -157,8 +164,11 @@ export default function Footer() {
 
         <div className="border-t border-border pt-8">
           <div className="flex flex-col md:flex-row justify-between items-center">
-            <p className="text-muted-foreground text-sm mb-4 md:mb-0">
+            <p className="text-muted-foreground text-sm mb-2 md:mb-0">
               &copy; {currentYear} DTL International. All rights reserved.
+            </p>
+            <p className="text-muted-foreground text-sm mb-4 md:mb-0">
+              Developed by <Link href="https://wyveninc.com" target="_blank" rel="noopener noreferrer" className="underline hover:text-primary">Wyven Inc</Link>
             </p>
             <div className="flex space-x-6">
               <Link href="#" className="text-sm text-muted-foreground hover:text-primary transition-colors">
