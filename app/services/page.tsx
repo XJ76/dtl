@@ -1,10 +1,21 @@
-import Navbar from "@/components/navbar"
-import Footer from "@/components/footer"
-import { ThemeToggle } from "@/components/theme-toggle"
-import Image from "next/image"
-import { Warehouse, Ship, FileCheck, Truck, Package2, BarChart3, ChevronRight, CheckCircle2 } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import Link from "next/link"
+import {
+  BarChart3,
+  CheckCircle2,
+  ChevronRight,
+  FileCheck,
+  GraduationCap,
+  Package2,
+  Ship,
+  Truck,
+  Warehouse,
+} from 'lucide-react';
+import Image from 'next/image';
+import Link from 'next/link';
+
+import Footer from '@/components/footer';
+import Navbar from '@/components/navbar';
+import { ThemeToggle } from '@/components/theme-toggle';
+import { Button } from '@/components/ui/button';
 
 export default function ServicesPage() {
   const services = [
@@ -109,6 +120,23 @@ export default function ServicesPage() {
       ],
       image: "https://images.unsplash.com/photo-1586528116493-ce4c9c05ddbe?auto=format&fit=crop&q=80&w=1920",
       alt: "Supply Chain Management",
+    },
+    {
+      id: "training",
+      icon: <GraduationCap className="h-10 w-10" />,
+      title: "Training",
+      description:
+        "Our training programs are designed to equip professionals with industry expertise and facilitate knowledge sharing across various sectors.",
+      features: [
+        "Comprehensive training programs",
+        "Industry expertise",
+        "Knowledge sharing",
+        "Professional development",
+        "Capacity building",
+        "Conferencing",
+      ],
+      image: "https://images.unsplash.com/photo-1506477331477-33d5d8b3dc85?auto=format&fit=crop&q=80&w=1920",
+      alt: "Training Programs",
     },
   ]
 

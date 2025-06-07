@@ -90,6 +90,11 @@ export default function Footer() {
                   Supply Chain Management
                 </Link>
               </li>
+              <li>
+                <Link href="/training" className="text-muted-foreground hover:text-primary transition-colors">
+                  Training
+                </Link>
+              </li>
             </ul>
           </div>
 
