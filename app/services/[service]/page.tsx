@@ -1,11 +1,22 @@
-import Navbar from "@/components/navbar"
-import Footer from "@/components/footer"
-import { ThemeToggle } from "@/components/theme-toggle"
-import Image from "next/image"
-import { Warehouse, Ship, FileCheck, Truck, Package2, BarChart3, CheckCircle2, ArrowRight } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import Link from "next/link"
-import { notFound } from "next/navigation"
+import {
+  ArrowRight,
+  BarChart3,
+  CheckCircle2,
+  FileCheck,
+  GraduationCap,
+  Package2,
+  Ship,
+  Truck,
+  Warehouse,
+} from 'lucide-react';
+import Image from 'next/image';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+
+import Footer from '@/components/footer';
+import Navbar from '@/components/navbar';
+import { ThemeToggle } from '@/components/theme-toggle';
+import { Button } from '@/components/ui/button';
 
 // Define service data
 const servicesData = {
@@ -194,6 +205,35 @@ const servicesData = {
       "https://images.unsplash.com/photo-1581092160607-ee22731c2eaf?auto=format&fit=crop&q=80&w=1920",
     ],
     alt: "Supply Chain Management",
+  },
+  training: {
+    icon: <GraduationCap className="h-12 w-12" />,
+    title: "Training",
+    description:
+      "Our training programs are designed to equip professionals with industry expertise and facilitate knowledge sharing across various sectors.",
+    longDescription:
+      "DTL International's training programs are crafted to empower professionals with the latest industry knowledge, practical skills, and leadership capabilities. We offer a diverse range of workshops, conferences, and capacity-building sessions led by experienced trainers. Our focus is on delivering impactful learning experiences that drive professional growth and organizational success. Whether you are looking to upskill your team, attend a specialized workshop, or participate in a sector-specific conference, our training department is here to support your development journey.",
+    features: [
+      "Comprehensive training programs",
+      "Industry expertise",
+      "Knowledge sharing",
+      "Professional development",
+      "Capacity building",
+      "Conferencing",
+    ],
+    benefits: [
+      "Enhanced professional skills and competencies",
+      "Access to industry best practices",
+      "Networking opportunities with peers and experts",
+      "Customized training solutions for organizations",
+      "Support for career advancement",
+    ],
+    image: "https://images.unsplash.com/photo-1506477331477-33d5d8b3dc85?auto=format&fit=crop&q=80&w=1920",
+    additionalImages: [
+      "/images/ruth.jpg",
+      "https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&q=80&w=1920",
+    ],
+    alt: "Training Programs",
   },
 }
 
