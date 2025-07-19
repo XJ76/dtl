@@ -148,7 +148,7 @@ export default function Footer() {
               </li>
               <li className="flex items-start">
                 <Mail className="h-5 w-5 mr-3 text-primary flex-shrink-0 mt-0.5" />
-                <span className="text-muted-foreground">info@dtlinternational.co.zw</span>
+                <span className="text-muted-foreground">info@dtlinternational.co.za</span>
               </li>
               <li className="flex items-start">
                 <span className="text-muted-foreground">Monday to Saturday, 9:00 AM – 6:00 PM</span>
