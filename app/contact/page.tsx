@@ -56,7 +56,7 @@ export default function ContactPage() {
         </div>
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-3xl mx-auto text-center">
-            <h1 className="text-4xl md:text-5xl font-bold mb-6">Contact Us</h1>
+            <h1 className="text-4xl md:text-5xl font-bold mb-6">Get in Touch</h1>
             <p className="text-xl text-muted-foreground">
               Get in touch with our team to discuss your logistics needs or request a quote.
             </p>
@@ -228,7 +228,7 @@ export default function ContactPage() {
                 image: "https://images.unsplash.com/photo-1489392191049-fc10c97e64b6?auto=format&fit=crop&q=80&w=1288",
               },
             ].map((office, index) => (
-              <div key={index} className="bg-card rounded-xl overflow-hidden border border-border">
+              <div key={index} className="bg-card rounded-xl overflow-hidden border border-border h-full">
                 <div className="relative h-48">
                   <Image src={office.image || "/placeholder.svg"} alt={office.city} fill className="object-cover" />
                   <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent" />
@@ -240,7 +240,7 @@ export default function ContactPage() {
                 <div className="p-6">
                   <div className="flex items-start mb-4">
                     <MapPin className="h-5 w-5 mr-3 text-primary flex-shrink-0 mt-0.5" />
-                    <p className="text-muted-foreground">{office.address}</p>
+                    <p className="text-muted-foreground break-words leading-relaxed">{office.address}</p>
                   </div>
                   <div className="flex items-center mb-4">
                     <Phone className="h-5 w-5 mr-3 text-primary" />
