@@ -11,6 +11,7 @@ import Link from 'next/link';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear()
+  const whatsappLink = "https://wa.me/260976789125"
 
   return (
     <footer className="bg-muted/50 pt-16 pb-8 relative">
@@ -144,7 +145,14 @@ export default function Footer() {
             <ul className="space-y-3">
               <li className="flex items-start">
                 <Phone className="h-5 w-5 mr-3 text-primary flex-shrink-0 mt-0.5" />
-                <span className="text-muted-foreground">+260 976789125</span>
+                <a
+                  href={whatsappLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-muted-foreground hover:text-primary transition-colors"
+                >
+                  +260 976789125
+                </a>
               </li>
               <li className="flex items-start">
                 <Mail className="h-5 w-5 mr-3 text-primary flex-shrink-0 mt-0.5" />

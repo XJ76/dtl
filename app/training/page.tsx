@@ -32,6 +32,8 @@ import {
 import { Separator } from '@/components/ui/separator';
 
 export default function TrainingPage() {
+  const whatsappLink = "https://wa.me/260976789125"
+
   const trainingPrograms = [
     {
       title: "Women in STEM Conference",
@@ -275,7 +277,14 @@ export default function TrainingPage() {
                       <Phone className="h-5 w-5 text-primary mr-3" />
                       <div>
                         <p className="font-semibold">Training Department</p>
-                        <p className="text-muted-foreground">+260 976789125</p>
+                        <a
+                          href={whatsappLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-muted-foreground hover:text-primary transition-colors"
+                        >
+                          +260 976789125
+                        </a>
                       </div>
                     </div>
                   </div>
