@@ -11,6 +11,8 @@ import { Card, CardContent } from "@/components/ui/card"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 
 export default function ContactPage() {
+  const whatsappLink = "https://wa.me/260976789125"
+
   const contactInfo = [
     {
       icon: <Phone className="h-5 w-5" />,
@@ -30,7 +32,7 @@ export default function ContactPage() {
     {
       icon: <Building className="h-5 w-5" />,
       title: "Headquarters",
-      details: "Sub-Saharan Africa",
+      details: "DRC, Zimbabwe, and Zambia",
     },
   ]
 
@@ -71,7 +73,18 @@ export default function ContactPage() {
                 <CardContent className="p-6 flex flex-col items-center text-center">
                   <div className="bg-primary/10 p-4 rounded-full text-primary mb-4">{item.icon}</div>
                   <h3 className="font-semibold text-lg mb-2">{item.title}</h3>
-                  <p className="text-muted-foreground">{item.details}</p>
+                  {item.title === "Phone" ? (
+                    <a
+                      href={whatsappLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-muted-foreground hover:text-primary transition-colors"
+                    >
+                      {item.details}
+                    </a>
+                  ) : (
+                    <p className="text-muted-foreground">{item.details}</p>
+                  )}
                 </CardContent>
               </Card>
             ))}
@@ -175,7 +188,14 @@ export default function ContactPage() {
                 </p>
                 <div className="flex items-center">
                   <Phone className="h-5 w-5 mr-3 text-primary" />
-                  <span className="font-semibold">+260 976789125</span>
+                  <a
+                    href={whatsappLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold hover:text-primary transition-colors"
+                  >
+                    +260 976789125
+                  </a>
                 </div>
               </div>
             </div>
@@ -190,21 +210,21 @@ export default function ContactPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {[
               {
-                city: "Kinshasa",
+                city: "Lubumbashi",
                 country: "Democratic Republic of Congo",
-                address: "123 Main Street, Business District",
+                address: "1423, of mission Avenue, Lubumbashi, DRC",
                 image: "https://images.unsplash.com/photo-1516496636080-14fb876e029d?auto=format&fit=crop&q=80&w=1288",
               },
               {
-                city: "Johannesburg",
-                country: "South Africa",
-                address: "456 Commerce Avenue, Sandton",
+                city: "Bulawayo",
+                country: "Zimbabwe",
+                address: "18419, healthfield crescent, northend, bulawayo, Zimbabwe",
                 image: "https://images.unsplash.com/photo-1577948000111-9c970dfe3743?auto=format&fit=crop&q=80&w=1288",
               },
               {
-                city: "Dar es Salaam",
-                country: "Tanzania",
-                address: "789 Harbor Road, City Center",
+                city: "Kafue",
+                country: "Zambia",
+                address: "P2/10, estate road, Kafue, Lusaka province, Zambia",
                 image: "https://images.unsplash.com/photo-1489392191049-fc10c97e64b6?auto=format&fit=crop&q=80&w=1288",
               },
             ].map((office, index) => (
@@ -224,7 +244,14 @@ export default function ContactPage() {
                   </div>
                   <div className="flex items-center mb-4">
                     <Phone className="h-5 w-5 mr-3 text-primary" />
-                    <p className="text-muted-foreground">+260 976789125</p>
+                    <a
+                      href={whatsappLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-muted-foreground hover:text-primary transition-colors"
+                    >
+                      +260 976789125
+                    </a>
                   </div>
                   <div className="flex items-center">
                     <Mail className="h-5 w-5 mr-3 text-primary" />

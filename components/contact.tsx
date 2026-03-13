@@ -14,6 +14,8 @@ import { Card, CardContent } from "@/components/ui/card"
 import Image from "next/image"
 
 export default function Contact() {
+  const whatsappLink = "https://wa.me/260976789125"
+
   const [ref, inView] = useInView({
     triggerOnce: true,
     threshold: 0.1,
@@ -60,7 +62,7 @@ export default function Contact() {
     {
       icon: <MapPin className="h-5 w-5" />,
       title: "Location",
-      details: "Sub-Saharan Africa",
+      details: "DRC, Zimbabwe, and Zambia",
     },
   ]
 
@@ -105,7 +107,18 @@ export default function Contact() {
                     <div className="mr-4 text-primary">{item.icon}</div>
                     <div>
                       <h4 className="font-medium">{item.title}</h4>
-                      <p className="text-muted-foreground">{item.details}</p>
+                      {item.title === "Phone" ? (
+                        <a
+                          href={whatsappLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-muted-foreground hover:text-primary transition-colors"
+                        >
+                          {item.details}
+                        </a>
+                      ) : (
+                        <p className="text-muted-foreground">{item.details}</p>
+                      )}
                     </div>
                   </CardContent>
                 </Card>
