@@ -157,7 +157,7 @@ export default function Footer() {
 
             <div className="mt-6 relative h-24 rounded-lg overflow-hidden">
               <Image
-                src="https://images.unsplash.com/photo-1581092921461-7d65ca45ec1e?auto=format&fit=crop&q=80&w=1920"
+                src="https://constanttech.com/wp-content/uploads/2023/05/command-center-installation.jpg"
                 alt="Logistics Control Center"
                 fill
                 className="object-cover"
