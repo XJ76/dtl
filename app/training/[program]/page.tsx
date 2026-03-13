@@ -483,11 +483,11 @@ export default function TrainingProgramPage({ params }: { params: { program: str
               <CardContent className="space-y-3">
                 <div className="flex items-center">
                   <Phone className="mr-3 h-4 w-4 text-primary" />
-                  <span className="text-sm">+260 975 963 091</span>
+                  <span className="text-sm">+260 976789125</span>
                 </div>
                 <div className="flex items-center">
                   <Mail className="mr-3 h-4 w-4 text-primary" />
-                  <span className="text-sm">training@dtlinternational.com</span>
+                  <span className="text-sm">training@dtlinternational.co.za</span>
                 </div>
                 <div className="flex items-center">
                   <MapPin className="mr-3 h-4 w-4 text-primary" />

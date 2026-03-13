@@ -45,12 +45,12 @@ export default function Contact() {
     {
       icon: <Phone className="h-5 w-5" />,
       title: "Phone",
-      details: "(+243) 851 892 590",
+      details: "+260 976789125",
     },
     {
       icon: <Mail className="h-5 w-5" />,
       title: "Email",
-      details: "info@dtlinternationalsarl.com",
+      details: "info@dtlinternational.co.za",
     },
     {
       icon: <Clock className="h-5 w-5" />,

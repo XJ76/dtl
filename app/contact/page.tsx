@@ -15,12 +15,12 @@ export default function ContactPage() {
     {
       icon: <Phone className="h-5 w-5" />,
       title: "Phone",
-      details: "(+243) 851 892 590, (+260) 976 789 125",
+      details: "+260 976789125",
     },
     {
       icon: <Mail className="h-5 w-5" />,
       title: "Email",
-      details: "info@dtlinternational.co.zw",
+      details: "info@dtlinternational.co.za",
     },
     {
       icon: <Clock className="h-5 w-5" />,
@@ -175,7 +175,7 @@ export default function ContactPage() {
                 </p>
                 <div className="flex items-center">
                   <Phone className="h-5 w-5 mr-3 text-primary" />
-                  <span className="font-semibold">(+243) 851 892 590, (+260) 976 789 125</span>
+                  <span className="font-semibold">+260 976789125</span>
                 </div>
               </div>
             </div>
@@ -224,11 +224,11 @@ export default function ContactPage() {
                   </div>
                   <div className="flex items-center mb-4">
                     <Phone className="h-5 w-5 mr-3 text-primary" />
-                    <p className="text-muted-foreground">(+243) 851 892 590, (+260) 976 789 125</p>
+                    <p className="text-muted-foreground">+260 976789125</p>
                   </div>
                   <div className="flex items-center">
                     <Mail className="h-5 w-5 mr-3 text-primary" />
-                    <p className="text-muted-foreground">info@dtlinternational.co.zw</p>
+                    <p className="text-muted-foreground">info@dtlinternational.co.za</p>
                   </div>
                 </div>
               </div>

@@ -275,7 +275,7 @@ export default function TrainingPage() {
                       <Phone className="h-5 w-5 text-primary mr-3" />
                       <div>
                         <p className="font-semibold">Training Department</p>
-                        <p className="text-muted-foreground">+260 975 963 091</p>
+                        <p className="text-muted-foreground">+260 976789125</p>
                       </div>
                     </div>
                   </div>
