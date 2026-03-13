@@ -278,7 +278,9 @@ const trainingPrograms = {
 }
 
 export default function TrainingProgramPage({ params }: { params: { program: string } }) {
-  const whatsappLink = "https://wa.me/260976789125"
+  const whatsappMessage = "Hello DTL International, I need details about this training program."
+  const whatsappLink = `https://wa.me/260976789125?text=${encodeURIComponent(whatsappMessage)}`
+  const whatsappLinkAlt = `https://wa.me/255740688688?text=${encodeURIComponent(whatsappMessage)}`
   const program = trainingPrograms[params.program as keyof typeof trainingPrograms]
 
   if (!program) {
@@ -482,16 +484,27 @@ export default function TrainingProgramPage({ params }: { params: { program: str
                 <CardTitle>Need Help?</CardTitle>
               </CardHeader>
               <CardContent className="space-y-3">
-                <div className="flex items-center">
+                <div className="flex items-start">
                   <Phone className="mr-3 h-4 w-4 text-primary" />
-                  <a
-                    href={whatsappLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-sm hover:text-primary transition-colors"
-                  >
-                    +260 976789125
-                  </a>
+                  <div className="flex flex-col">
+                    <a
+                      href={whatsappLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sm hover:text-primary transition-colors"
+                    >
+                      +260 976789125
+                    </a>
+                    <a
+                      href={whatsappLinkAlt}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sm hover:text-primary transition-colors"
+                    >
+                      +255 740688688
+                    </a>
+                    <span className="text-xs text-muted-foreground">Open WhatsApp chat with a prefilled message.</span>
+                  </div>
                 </div>
                 <div className="flex items-center">
                   <Mail className="mr-3 h-4 w-4 text-primary" />

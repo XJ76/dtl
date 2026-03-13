@@ -14,7 +14,9 @@ import { Card, CardContent } from "@/components/ui/card"
 import Image from "next/image"
 
 export default function Contact() {
-  const whatsappLink = "https://wa.me/260976789125"
+  const whatsappMessage = "Hello DTL International, I would like assistance with your logistics services."
+  const whatsappLink = `https://wa.me/260976789125?text=${encodeURIComponent(whatsappMessage)}`
+  const whatsappLinkAlt = `https://wa.me/255740688688?text=${encodeURIComponent(whatsappMessage)}`
 
   const [ref, inView] = useInView({
     triggerOnce: true,
@@ -47,7 +49,7 @@ export default function Contact() {
     {
       icon: <Phone className="h-5 w-5" />,
       title: "Phone",
-      details: "+260 976789125",
+      details: "WhatsApp Contacts",
     },
     {
       icon: <Mail className="h-5 w-5" />,
@@ -108,14 +110,25 @@ export default function Contact() {
                     <div>
                       <h4 className="font-medium">{item.title}</h4>
                       {item.title === "Phone" ? (
-                        <a
-                          href={whatsappLink}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-muted-foreground hover:text-primary transition-colors"
-                        >
-                          {item.details}
-                        </a>
+                        <div className="flex flex-col gap-1">
+                          <a
+                            href={whatsappLink}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-muted-foreground hover:text-primary transition-colors"
+                          >
+                            +260 976789125
+                          </a>
+                          <a
+                            href={whatsappLinkAlt}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-muted-foreground hover:text-primary transition-colors"
+                          >
+                            +255 740688688
+                          </a>
+                          <p className="text-xs text-muted-foreground">Chat with us on WhatsApp</p>
+                        </div>
                       ) : (
                         <p className="text-muted-foreground">{item.details}</p>
                       )}

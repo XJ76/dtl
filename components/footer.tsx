@@ -11,7 +11,9 @@ import Link from 'next/link';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear()
-  const whatsappLink = "https://wa.me/260976789125"
+  const whatsappMessage = "Hello DTL International, I would like assistance with your logistics services."
+  const whatsappLink = `https://wa.me/260976789125?text=${encodeURIComponent(whatsappMessage)}`
+  const whatsappLinkAlt = `https://wa.me/255740688688?text=${encodeURIComponent(whatsappMessage)}`
 
   return (
     <footer className="bg-muted/50 pt-16 pb-8 relative">
@@ -145,14 +147,25 @@ export default function Footer() {
             <ul className="space-y-3">
               <li className="flex items-start">
                 <Phone className="h-5 w-5 mr-3 text-primary flex-shrink-0 mt-0.5" />
-                <a
-                  href={whatsappLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-muted-foreground hover:text-primary transition-colors"
-                >
-                  +260 976789125
-                </a>
+                <div className="flex flex-col">
+                  <a
+                    href={whatsappLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-muted-foreground hover:text-primary transition-colors"
+                  >
+                    +260 976789125
+                  </a>
+                  <a
+                    href={whatsappLinkAlt}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-muted-foreground hover:text-primary transition-colors"
+                  >
+                    +255 740688688
+                  </a>
+                  <span className="text-xs text-muted-foreground">Chat with us on WhatsApp</span>
+                </div>
               </li>
               <li className="flex items-start">
                 <Mail className="h-5 w-5 mr-3 text-primary flex-shrink-0 mt-0.5" />

@@ -32,7 +32,9 @@ import {
 import { Separator } from '@/components/ui/separator';
 
 export default function TrainingPage() {
-  const whatsappLink = "https://wa.me/260976789125"
+  const whatsappMessage = "Hello DTL International, I would like assistance with your training programs."
+  const whatsappLink = `https://wa.me/260976789125?text=${encodeURIComponent(whatsappMessage)}`
+  const whatsappLinkAlt = `https://wa.me/255740688688?text=${encodeURIComponent(whatsappMessage)}`
 
   const trainingPrograms = [
     {
@@ -277,14 +279,25 @@ export default function TrainingPage() {
                       <Phone className="h-5 w-5 text-primary mr-3" />
                       <div>
                         <p className="font-semibold">Training Department</p>
-                        <a
-                          href={whatsappLink}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-muted-foreground hover:text-primary transition-colors"
-                        >
-                          +260 976789125
-                        </a>
+                        <div className="flex flex-col">
+                          <a
+                            href={whatsappLink}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-muted-foreground hover:text-primary transition-colors"
+                          >
+                            +260 976789125
+                          </a>
+                          <a
+                            href={whatsappLinkAlt}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-muted-foreground hover:text-primary transition-colors"
+                          >
+                            +255 740688688
+                          </a>
+                          <p className="text-xs text-muted-foreground">Send us a WhatsApp message anytime.</p>
+                        </div>
                       </div>
                     </div>
                   </div>

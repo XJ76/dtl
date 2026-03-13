@@ -11,13 +11,15 @@ import { Card, CardContent } from "@/components/ui/card"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 
 export default function ContactPage() {
-  const whatsappLink = "https://wa.me/260976789125"
+  const whatsappMessage = "Hello DTL International, I would like assistance with your logistics services."
+  const whatsappLink = `https://wa.me/260976789125?text=${encodeURIComponent(whatsappMessage)}`
+  const whatsappLinkAlt = `https://wa.me/255740688688?text=${encodeURIComponent(whatsappMessage)}`
 
   const contactInfo = [
     {
       icon: <Phone className="h-5 w-5" />,
       title: "Phone",
-      details: "+260 976789125",
+      details: "WhatsApp Contacts",
     },
     {
       icon: <Mail className="h-5 w-5" />,
@@ -74,14 +76,25 @@ export default function ContactPage() {
                   <div className="bg-primary/10 p-4 rounded-full text-primary mb-4">{item.icon}</div>
                   <h3 className="font-semibold text-lg mb-2">{item.title}</h3>
                   {item.title === "Phone" ? (
-                    <a
-                      href={whatsappLink}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-muted-foreground hover:text-primary transition-colors"
-                    >
-                      {item.details}
-                    </a>
+                    <div className="flex flex-col items-center gap-1 text-center">
+                      <a
+                        href={whatsappLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-muted-foreground hover:text-primary transition-colors"
+                      >
+                        +260 976789125
+                      </a>
+                      <a
+                        href={whatsappLinkAlt}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-muted-foreground hover:text-primary transition-colors"
+                      >
+                        +255 740688688
+                      </a>
+                      <p className="text-xs text-muted-foreground">Chat with us on WhatsApp</p>
+                    </div>
                   ) : (
                     <p className="text-muted-foreground">{item.details}</p>
                   )}
@@ -186,16 +199,27 @@ export default function ContactPage() {
                   For urgent logistics matters requiring immediate attention, please contact our 24/7 emergency response
                   team.
                 </p>
-                <div className="flex items-center">
-                  <Phone className="h-5 w-5 mr-3 text-primary" />
-                  <a
-                    href={whatsappLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-semibold hover:text-primary transition-colors"
-                  >
-                    +260 976789125
-                  </a>
+                <div className="flex items-start gap-3">
+                  <Phone className="h-5 w-5 text-primary mt-0.5" />
+                  <div className="flex flex-col gap-1">
+                    <a
+                      href={whatsappLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-semibold hover:text-primary transition-colors"
+                    >
+                      +260 976789125
+                    </a>
+                    <a
+                      href={whatsappLinkAlt}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-semibold hover:text-primary transition-colors"
+                    >
+                      +255 740688688
+                    </a>
+                    <p className="text-sm text-muted-foreground">Tap a number to start a WhatsApp chat.</p>
+                  </div>
                 </div>
               </div>
             </div>
@@ -242,16 +266,26 @@ export default function ContactPage() {
                     <MapPin className="h-5 w-5 mr-3 text-primary flex-shrink-0 mt-0.5" />
                     <p className="text-muted-foreground break-words leading-relaxed">{office.address}</p>
                   </div>
-                  <div className="flex items-center mb-4">
+                  <div className="flex items-start mb-4">
                     <Phone className="h-5 w-5 mr-3 text-primary" />
-                    <a
-                      href={whatsappLink}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-muted-foreground hover:text-primary transition-colors"
-                    >
-                      +260 976789125
-                    </a>
+                    <div className="flex flex-col">
+                      <a
+                        href={whatsappLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-muted-foreground hover:text-primary transition-colors"
+                      >
+                        +260 976789125
+                      </a>
+                      <a
+                        href={whatsappLinkAlt}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-muted-foreground hover:text-primary transition-colors"
+                      >
+                        +255 740688688
+                      </a>
+                    </div>
                   </div>
                   <div className="flex items-center">
                     <Mail className="h-5 w-5 mr-3 text-primary" />
