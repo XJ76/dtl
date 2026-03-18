@@ -25,6 +25,7 @@ export default function Services() {
       id: "warehousing",
       icon: <Warehouse className="h-8 w-8 md:h-10 md:w-10" />,
       title: "Warehousing",
+      shortTitle: "Warehouse",
       description:
         "We provide advanced technology for cargo visibility, real-time monitoring, and robust security, ensuring efficiency and cost savings across Sub-Saharan Africa.",
       features: [
@@ -40,6 +41,7 @@ export default function Services() {
       id: "freight",
       icon: <Ship className="h-8 w-8 md:h-10 md:w-10" />,
       title: "International Freight Forwarding",
+      shortTitle: "Freight",
       description:
         "We ensure a seamless flow from shipper to carrier to customer, providing bulk and container transportation by rail, road, and sea. Our supply chain solutions cover the complete logistics process.",
       features: [
@@ -55,6 +57,7 @@ export default function Services() {
       id: "customs",
       icon: <FileCheck className="h-8 w-8 md:h-10 md:w-10" />,
       title: "Customs Clearing & Consulting",
+      shortTitle: "Customs",
       description:
         "To help expedite our clients' transport and storage logistics, we offer a full range of Customs Brokerage services, which may include the support from strategically-selected, third-party specialists.",
       features: [
@@ -70,6 +73,7 @@ export default function Services() {
       id: "transport",
       icon: <Truck className="h-8 w-8 md:h-10 md:w-10" />,
       title: "Transport Solutions",
+      shortTitle: "Transport",
       description:
         "We have the most extensive network of first-class vetted carriers, so we can guarantee our customers and other stakeholders of the supply chain, ensuring that the goods under our custody arrive at their destination safely and on time.",
       features: [
@@ -85,6 +89,7 @@ export default function Services() {
       id: "project",
       icon: <Package2 className="h-8 w-8 md:h-10 md:w-10" />,
       title: "Project Cargo",
+      shortTitle: "Cargo",
       description:
         "We have the proven expertise and skills in handling complex Project Cargo and heavy lift shipments to and from Southern Africa, and will do so securely, cost-effectively, and within the given timescales.",
       features: [
@@ -100,6 +105,7 @@ export default function Services() {
       id: "supply",
       icon: <BarChart3 className="h-8 w-8 md:h-10 md:w-10" />,
       title: "Supply Chain Management",
+      shortTitle: "Supply",
       description:
         "We provide comprehensive supply chain management services, leveraging advanced technology and industry expertise to optimize your entire product lifecycle, from raw material sourcing to final delivery.",
       features: [
@@ -121,25 +127,9 @@ export default function Services() {
     }
   }
 
-  // Simplified tab labels for mobile
-  const getTabLabel = (title: string) => {
-    if (isMobile) {
-      switch (title) {
-        case "International Freight Forwarding":
-          return "Freight"
-        case "Customs Clearing & Consulting":
-          return "Customs"
-        case "Transport Solutions":
-          return "Transport"
-        case "Project Cargo":
-          return "Projects"
-        case "Supply Chain Management":
-          return "Supply Chain"
-        default:
-          return title
-      }
-    }
-    return title
+  // Get short tab label (max 10 chars, 1-2 words)
+  const getTabLabel = (service: typeof services[0]) => {
+    return service.shortTitle
   }
 
   return (
@@ -159,10 +149,10 @@ export default function Services() {
         </motion.div>
 
         <Tabs defaultValue="warehousing" className="w-full">
-          <TabsList className="grid grid-cols-3 md:grid-cols-6 mb-6 md:mb-8 overflow-x-auto">
+          <TabsList className="inline-flex bg-transparent border-b border-border gap-1 md:gap-2 mb-8 md:mb-10 h-auto p-0 overflow-x-auto w-full justify-start">
             {services.map((service) => (
-              <TabsTrigger key={service.id} value={service.id} className="text-xs md:text-sm py-1 md:py-2">
-                {getTabLabel(service.title)}
+              <TabsTrigger key={service.id} value={service.id} className="px-3 md:px-4 py-2 md:py-2.5 text-xs md:text-sm font-medium whitespace-nowrap rounded-full transition-all data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-md data-[state=inactive]:text-muted-foreground data-[state=inactive]:hover:text-foreground">
+                {getTabLabel(service)}
               </TabsTrigger>
             ))}
           </TabsList>
