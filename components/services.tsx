@@ -7,13 +7,11 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import Image from "next/image"
 import Link from "next/link"
-import { useMediaQuery } from "@/hooks/use-media-query"
 
 export default function Services() {
   const ref = useRef(null)
   const isInView = useInView(ref, { once: false, amount: 0.1 })
   const [expandedCard, setExpandedCard] = useState<string | null>(null)
-  const isMobile = useMediaQuery("(max-width: 768px)")
   const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
@@ -149,7 +147,7 @@ export default function Services() {
         </motion.div>
 
         <Tabs defaultValue="warehousing" className="w-full">
-          <TabsList className="inline-flex bg-transparent border-b border-border gap-1 md:gap-2 mb-8 md:mb-10 h-auto p-0 overflow-x-auto w-full justify-start">
+          <TabsList className="flex bg-transparent border-b border-border gap-1 md:gap-2 mb-8 md:mb-10 h-auto p-0 overflow-x-auto w-full">
             {services.map((service) => (
               <TabsTrigger key={service.id} value={service.id} className="px-3 md:px-4 py-2 md:py-2.5 text-xs md:text-sm font-medium whitespace-nowrap rounded-full transition-all data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-md data-[state=inactive]:text-muted-foreground data-[state=inactive]:hover:text-foreground">
                 {getTabLabel(service)}
@@ -192,22 +190,24 @@ export default function Services() {
                     ))}
                   </ul>
                   <Link href={`/services/${service.id}`}>
-                    <Button
-                      className="bg-primary hover:bg-primary/90 group w-full sm:w-auto"
+                    <motion.button
+                      asChild
                       whileHover={{ scale: 1.05 }}
                       whileTap={{ scale: 0.95 }}
                       transition={{ duration: 0.2 }}
                     >
-                      Learn More
-                      <motion.span
-                        className="inline-block ml-2"
-                        initial={{ x: 0 }}
-                        whileHover={{ x: 5 }}
-                        transition={{ duration: 0.2 }}
-                      >
-                        <ChevronRight className="h-4 w-4" />
-                      </motion.span>
-                    </Button>
+                      <Button className="bg-primary hover:bg-primary/90 group w-full sm:w-auto">
+                        Learn More
+                        <motion.span
+                          className="inline-block ml-2"
+                          initial={{ x: 0 }}
+                          whileHover={{ x: 5 }}
+                          transition={{ duration: 0.2 }}
+                        >
+                          <ChevronRight className="h-4 w-4" />
+                        </motion.span>
+                      </Button>
+                    </motion.button>
                   </Link>
                 </div>
 
@@ -321,15 +321,16 @@ export default function Services() {
                 </CardContent>
                 <CardFooter className="p-4 pt-0 md:p-6 md:pt-0">
                   <Link href={`/services/${service.id}`} className="w-full">
-                    <Button
-                      variant="ghost"
-                      className="text-primary w-full group text-xs md:text-sm"
+                    <motion.button
+                      asChild
                       whileHover={{ scale: 1.03 }}
                       whileTap={{ scale: 0.97 }}
                     >
-                      Learn More
-                      <ChevronRight className="ml-1 h-3 w-3 md:h-4 md:w-4 group-hover:translate-x-1 transition-transform" />
-                    </Button>
+                      <Button variant="ghost" className="text-primary w-full group text-xs md:text-sm">
+                        Learn More
+                        <ChevronRight className="ml-1 h-3 w-3 md:h-4 md:w-4 group-hover:translate-x-1 transition-transform" />
+                      </Button>
+                    </motion.button>
                   </Link>
                 </CardFooter>
               </Card>
