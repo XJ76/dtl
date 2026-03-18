@@ -292,7 +292,7 @@ export default function TrainingProgramPage({ params }: { params: { program: str
       <Navbar />
 
       {/* Hero Section */}
-      <section className="relative h-[50vh] flex items-center justify-center overflow-hidden">
+      <section className="relative pt-28 md:pt-36 pb-16 md:pb-20 overflow-hidden">
         <div className="absolute inset-0 z-0">
           <Image src={program.image || "/placeholder.svg"} alt={program.title} fill className="object-cover" priority />
           <div className="absolute inset-0 bg-gradient-to-r from-primary/80 to-primary/60" />
@@ -303,7 +303,7 @@ export default function TrainingProgramPage({ params }: { params: { program: str
             <ArrowLeft className="mr-2 h-4 w-4" />
             Back to Training Programs
           </Link>
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">{program.title}</h1>
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 tracking-tight">{program.title}</h1>
           <p className="text-xl mb-6 max-w-3xl mx-auto">{program.description}</p>
           <div className="flex flex-wrap justify-center gap-4 mb-6">
             <Badge className="bg-white/20 text-white text-lg px-4 py-2">

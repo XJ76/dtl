@@ -140,14 +140,14 @@ export default function TrainingRegistrationPage() {
       <Navbar />
 
       {/* Hero Section */}
-      <section className="relative h-[40vh] flex items-center justify-center overflow-hidden">
+      <section className="relative pt-28 md:pt-36 pb-16 md:pb-20 overflow-hidden">
         <div className="absolute inset-0 z-0">
           <Image src="/images/logistics-team.jpg" alt="Training Registration" fill className="object-cover" priority />
           <div className="absolute inset-0 bg-gradient-to-r from-primary/80 to-primary/60" />
         </div>
 
         <div className="container mx-auto px-4 relative z-10 text-center text-white">
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">Training Registration</h1>
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 tracking-tight">Training Registration</h1>
           <p className="text-xl mb-6 max-w-2xl mx-auto">
             Register for our professional training programs and advance your career
           </p>

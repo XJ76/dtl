@@ -90,7 +90,7 @@ export default function TrainingPage() {
       <Navbar />
 
       {/* Hero Section */}
-      <section className="relative h-[60vh] flex items-center justify-center overflow-hidden">
+      <section className="relative pt-28 md:pt-36 pb-16 md:pb-20 overflow-hidden">
         <div className="absolute inset-0 z-0">
           <Image
             src="/images/logistics-team.jpg"
@@ -105,7 +105,7 @@ export default function TrainingPage() {
         <div className="container mx-auto px-4 relative z-10 text-center text-white">
           <div className="flex items-center justify-center mb-6">
             <GraduationCap className="h-16 w-16 mr-4" />
-            <h1 className="text-4xl md:text-6xl font-bold">DTL Training Department</h1>
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold">DTL Training Department</h1>
           </div>
           <p className="text-xl md:text-2xl mb-8 max-w-3xl mx-auto">
             Training and Conferencing - Empower yourself with our comprehensive training programs and cutting-edge
@@ -134,7 +134,7 @@ export default function TrainingPage() {
       </section>
 
       {/* Training Programs Section */}
-      <section id="programs" className="py-20 bg-background">
+      <section id="programs" className="py-16 md:py-24 bg-background">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-bold mb-4">Our Training Programs</h2>
@@ -200,7 +200,7 @@ export default function TrainingPage() {
       </section>
 
       {/* HOD Training Section */}
-      <section className="py-20 bg-muted/50">
+      <section className="py-16 md:py-24 bg-muted/50">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
             <div className="text-center mb-12">
@@ -251,7 +251,7 @@ export default function TrainingPage() {
       </section>
 
       {/* Contact Section */}
-      <section id="contact" className="py-20 bg-background">
+      <section id="contact" className="py-16 md:py-24 bg-background">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
             <div className="text-center mb-12">
