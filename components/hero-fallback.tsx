@@ -30,7 +30,7 @@ export default function HeroFallback() {
           className="object-cover object-center"
           priority
         />
-        <div className="absolute inset-0 bg-background/60 dark:bg-background/80 backdrop-blur-sm" />
+        <div className="absolute inset-0 bg-background/60 backdrop-blur-sm" />
       </motion.div>
 
       <div className="container mx-auto px-4 z-20">
@@ -42,7 +42,7 @@ export default function HeroFallback() {
             className="text-center lg:text-left"
           >
             <motion.h1
-              className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-6 tracking-tight"
+              className="text-3xl sm:text-4xl md:text-5xl lg:text-[56px] font-bold mb-6 tracking-tight leading-tight"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.3 }}

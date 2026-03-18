@@ -99,7 +99,7 @@ export default function Hero() {
           className="object-cover object-center"
           priority
         />
-        <div className="absolute inset-0 bg-background/60 dark:bg-background/80 backdrop-blur-sm" />
+        <div className="absolute inset-0 bg-background/60 backdrop-blur-sm" />
       </motion.div>
 
       <div className="container mx-auto px-4 z-20">
@@ -111,7 +111,7 @@ export default function Hero() {
             className="text-center lg:text-left"
           >
             <motion.h1
-              className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-6 tracking-tight"
+              className="text-3xl sm:text-4xl md:text-5xl lg:text-[56px] font-bold mb-6 tracking-tight leading-tight"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.3 }}
@@ -158,7 +158,7 @@ export default function Hero() {
               <Link href="/services" className="w-full sm:w-auto">
                 <Button
                   size={isMobile ? "default" : "lg"}
-                  className="bg-primary hover:bg-primary/90 group relative overflow-hidden w-full sm:w-auto"
+                  className="bg-primary hover:bg-primary/90 group relative overflow-hidden w-full sm:w-auto rounded-xl"
                   whileHover={{
                     scale: 1.05,
                     transition: { duration: 0.2 },
@@ -240,7 +240,7 @@ export default function Hero() {
               <motion.div
                 whileHover={{ y: -10, scale: 1.03 }}
                 whileTap={{ scale: 0.98 }}
-                className="relative h-[150px] sm:h-[180px] md:h-[200px] rounded-xl overflow-hidden group cursor-pointer"
+                className="relative h-[150px] sm:h-[180px] md:h-[200px] rounded-2xl overflow-hidden group cursor-pointer shadow-card hover:shadow-card-hover transition-shadow duration-200"
               >
                 <Image
                   src={item.image || "/placeholder.svg"}
