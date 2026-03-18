@@ -50,16 +50,16 @@ export default function Testimonials() {
   }
 
   return (
-    <section className="py-20" ref={ref}>
+    <section className="py-16 md:py-24" ref={ref}>
       <div className="container mx-auto px-4">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          className="text-center mb-12 md:mb-16"
         >
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">What Our Clients Say</h2>
-          <div className="w-20 h-1 bg-primary mx-auto mb-6"></div>
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 tracking-tight">What Our Clients Say</h2>
+          <div className="w-16 h-1 bg-primary mx-auto mb-5"></div>
           <p className="text-muted-foreground max-w-3xl mx-auto">
             Hear from our satisfied clients about their experience working with DTL International.
           </p>
@@ -75,7 +75,7 @@ export default function Testimonials() {
                 transition={{ duration: 0.5 }}
                 className={`${
                   index === activeIndex ? "block" : "hidden"
-                } bg-card p-8 md:p-12 rounded-xl border border-border shadow-lg`}
+                } bg-card p-8 md:p-12 rounded-xl border border-border shadow-card`}
               >
                 <div className="flex flex-col md:flex-row items-center gap-8">
                   <div className="relative w-24 h-24 md:w-32 md:h-32 rounded-full overflow-hidden flex-shrink-0">

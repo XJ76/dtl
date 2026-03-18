@@ -16,7 +16,7 @@ export default function Footer() {
   const whatsappLinkAlt = `https://wa.me/255740688688?text=${encodeURIComponent(whatsappMessage)}`
 
   return (
-    <footer className="bg-muted/50 pt-16 pb-8 relative">
+    <footer className="bg-muted/50 pt-14 md:pt-16 pb-8 relative">
       {/* Background Image with Overlay */}
       <div className="absolute inset-0 z-0">
         <Image
@@ -25,7 +25,7 @@ export default function Footer() {
           fill
           className="object-cover"
         />
-        <div className="absolute inset-0 bg-background/95 dark:bg-background/98" />
+        <div className="absolute inset-0 bg-background/95" />
       </div>
 
       <div className="container mx-auto px-4 relative z-10">

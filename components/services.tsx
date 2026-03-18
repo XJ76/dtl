@@ -143,16 +143,16 @@ export default function Services() {
   }
 
   return (
-    <section id="services" className="py-12 md:py-20" ref={ref}>
+    <section id="services" className="py-16 md:py-24" ref={ref}>
       <div className="container mx-auto px-4">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-10 md:mb-16"
+          className="text-center mb-10 md:mb-14"
         >
-          <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold mb-4">Our Services</h2>
-          <div className="w-16 md:w-20 h-1 bg-primary mx-auto mb-4 md:mb-6"></div>
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 tracking-tight">Our Services</h2>
+          <div className="w-16 h-1 bg-primary mx-auto mb-5"></div>
           <p className="text-muted-foreground max-w-3xl mx-auto text-sm md:text-base">
             We offer comprehensive logistics solutions tailored to your specific needs.
           </p>

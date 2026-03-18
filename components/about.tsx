@@ -19,16 +19,16 @@ export default function About() {
   ]
 
   return (
-    <section id="about" className="py-20 bg-muted/30" ref={ref}>
+    <section id="about" className="py-16 md:py-24 bg-muted/30" ref={ref}>
       <div className="container mx-auto px-4">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          className="text-center mb-12 md:mb-16"
         >
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">About DTL International</h2>
-          <div className="w-20 h-1 bg-primary mx-auto mb-6"></div>
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 tracking-tight">About DTL International</h2>
+          <div className="w-16 h-1 bg-primary mx-auto mb-5"></div>
           <p className="text-muted-foreground max-w-3xl mx-auto">
             We pride ourselves on being more than a service provider—we are your strategic logistics ally.
           </p>
@@ -97,7 +97,7 @@ export default function About() {
                 <motion.div
                   key={index}
                   whileHover={{ y: -5 }}
-                  className="bg-card p-6 rounded-xl border border-border flex flex-col items-center text-center"
+                  className="bg-card p-5 rounded-xl border border-border shadow-card hover:shadow-card-hover transition-shadow duration-200 flex flex-col items-center text-center"
                 >
                   <div className="text-primary mb-3">{stat.icon}</div>
                   <div className="text-3xl font-bold mb-1">{stat.value}</div>

@@ -48,16 +48,16 @@ export default function Projects() {
   ]
 
   return (
-    <section id="projects" className="py-20 bg-muted/30" ref={ref}>
+    <section id="projects" className="py-16 md:py-24 bg-muted/30" ref={ref}>
       <div className="container mx-auto px-4">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          className="text-center mb-12 md:mb-16"
         >
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">Featured Projects</h2>
-          <div className="w-20 h-1 bg-primary mx-auto mb-6"></div>
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 tracking-tight">Featured Projects</h2>
+          <div className="w-16 h-1 bg-primary mx-auto mb-5"></div>
           <p className="text-muted-foreground max-w-3xl mx-auto">
             Explore some of our successful logistics projects across Sub-Saharan Africa.
           </p>
@@ -70,7 +70,7 @@ export default function Projects() {
               initial={{ opacity: 0, y: 30 }}
               animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="bg-card rounded-xl overflow-hidden border border-border h-full flex flex-col"
+              className="bg-card rounded-xl overflow-hidden border border-border shadow-card hover:shadow-card-hover transition-shadow duration-200 h-full flex flex-col"
             >
               <div className="relative h-60">
                 <Image src={project.image || "/placeholder.svg"} alt={project.title} fill className="object-cover" />

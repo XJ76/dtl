@@ -69,7 +69,7 @@ export default function Contact() {
   ]
 
   return (
-    <section id="contact" className="py-20 relative" ref={ref}>
+    <section id="contact" className="py-16 md:py-24 relative" ref={ref}>
       {/* Background Image with Overlay */}
       <div className="absolute inset-0 z-0">
         <Image
@@ -78,7 +78,7 @@ export default function Contact() {
           fill
           className="object-cover"
         />
-        <div className="absolute inset-0 bg-background/90 dark:bg-background/95" />
+        <div className="absolute inset-0 bg-background/90" />
       </div>
 
       <div className="container mx-auto px-4 relative z-10">
@@ -86,10 +86,10 @@ export default function Contact() {
           initial={{ opacity: 0, y: 20 }}
           animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          className="text-center mb-12 md:mb-16"
         >
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">Contact Us</h2>
-          <div className="w-20 h-1 bg-primary mx-auto mb-6"></div>
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 tracking-tight">Contact Us</h2>
+          <div className="w-16 h-1 bg-primary mx-auto mb-5"></div>
           <p className="text-muted-foreground max-w-3xl mx-auto">
             Have questions or need a quote? Reach out to our team and we'll get back to you as soon as possible.
           </p>
@@ -164,7 +164,7 @@ export default function Contact() {
             <h3 className="text-2xl font-semibold mb-6">Send Us a Message</h3>
             <form
               onSubmit={handleSubmit}
-              className="space-y-6 bg-card/80 backdrop-blur-sm p-8 rounded-xl border border-border"
+              className="space-y-6 bg-card p-8 rounded-xl border border-border shadow-card"
             >
               <div className="grid grid-cols-1 gap-6">
                 <div className="space-y-2">

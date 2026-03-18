@@ -36,7 +36,7 @@ export default function Commitment() {
   ]
 
   return (
-    <section className="py-20 relative" ref={ref}>
+    <section className="py-16 md:py-24 relative" ref={ref}>
       {/* Background Image with Overlay */}
       <div className="absolute inset-0 z-0">
         <Image
@@ -45,7 +45,7 @@ export default function Commitment() {
           fill
           className="object-cover"
         />
-        <div className="absolute inset-0 bg-background/90 dark:bg-background/95" />
+        <div className="absolute inset-0 bg-background/90" />
       </div>
 
       <div className="container mx-auto px-4 relative z-10">
@@ -53,10 +53,10 @@ export default function Commitment() {
           initial={{ opacity: 0, y: 20 }}
           animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          className="text-center mb-12 md:mb-16"
         >
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">Our Commitment</h2>
-          <div className="w-20 h-1 bg-primary mx-auto mb-6"></div>
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 tracking-tight">Our Commitment</h2>
+          <div className="w-16 h-1 bg-primary mx-auto mb-5"></div>
           <p className="text-muted-foreground max-w-3xl mx-auto">
             At DTL International, we are committed to excellence, reliability, and innovation in every aspect of our
             operations. Our dedicated team works tirelessly to ensure that your logistics needs are met with the highest
@@ -72,7 +72,7 @@ export default function Commitment() {
               animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
               transition={{ duration: 0.6, delay: index * 0.1 }}
               whileHover={{ y: -5 }}
-              className="bg-card/80 backdrop-blur-sm p-6 rounded-xl border border-border text-center"
+              className="bg-card/80 backdrop-blur-sm p-6 rounded-xl border border-border shadow-card hover:shadow-card-hover transition-all duration-200 text-center"
             >
               <div className="text-primary mb-4 flex justify-center">{item.icon}</div>
               <h3 className="text-xl font-semibold mb-3">{item.title}</h3>
