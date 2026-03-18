@@ -1,6 +1,6 @@
 import Navbar from "@/components/navbar"
 import Footer from "@/components/footer"
-import { ThemeToggle } from "@/components/theme-toggle"
+import PageHero from "@/components/page-hero"
 import Image from "next/image"
 import { Calendar, Users, Award, TrendingUp, CheckCircle2, Globe, Building2, BarChart3 } from "lucide-react"
 
@@ -65,38 +65,21 @@ export default function AboutPage() {
 
   return (
     <main className="min-h-screen bg-background">
-      <div className="fixed bottom-4 right-4 z-50">
-        <ThemeToggle />
-      </div>
       <Navbar />
 
-      {/* Hero Section */}
-      <section className="relative pt-32 pb-20">
-        <div className="absolute inset-0 z-0">
-          <Image
-            src="https://images.unsplash.com/photo-1566576721346-d4a3b4eaeb55?auto=format&fit=crop&q=80&w=1920"
-            alt="Global Logistics Network"
-            fill
-            className="object-cover"
-          />
-          <div className="absolute inset-0 bg-background/80 dark:bg-background/90" />
-        </div>
-        <div className="container mx-auto px-4 relative z-10">
-          <div className="max-w-3xl mx-auto text-center">
-            <h1 className="text-4xl md:text-5xl font-bold mb-6">About DTL International</h1>
-            <p className="text-xl text-muted-foreground">
-              Your strategic logistics ally since 2015, providing comprehensive solutions across Sub-Saharan Africa.
-            </p>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        title="About DTL International"
+        description="Your strategic logistics ally since 2015, providing comprehensive solutions across Sub-Saharan Africa."
+        image="https://images.unsplash.com/photo-1566576721346-d4a3b4eaeb55?auto=format&fit=crop&q=80&w=1920"
+        imageAlt="Global Logistics Network"
+      />
 
       {/* Company Overview */}
-      <section className="py-20">
+      <section className="py-16 md:py-24">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
-              <h2 className="text-3xl font-bold mb-6">Our Company</h2>
+              <h2 className="text-2xl sm:text-3xl font-bold mb-5 tracking-tight">Our Company</h2>
               <p className="text-muted-foreground mb-6">
                 DTL International has been a trusted logistics partner since 2015. We pride ourselves on being more than
                 a service provider—we are your strategic logistics ally. With expertise spanning warehousing,
@@ -142,7 +125,7 @@ export default function AboutPage() {
       </section>
 
       {/* Our Values */}
-      <section className="py-20 bg-muted/30">
+      <section className="py-16 md:py-24 bg-muted/30">
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto text-center mb-16">
             <h2 className="text-3xl font-bold mb-4">Our Core Values</h2>
@@ -169,7 +152,7 @@ export default function AboutPage() {
       </section>
 
       {/* Company History */}
-      <section className="py-20">
+      <section className="py-16 md:py-24">
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto text-center mb-16">
             <h2 className="text-3xl font-bold mb-4">Our Journey</h2>

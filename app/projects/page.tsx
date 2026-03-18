@@ -2,7 +2,6 @@
 
 import Navbar from "@/components/navbar"
 import Footer from "@/components/footer"
-import { ThemeToggle } from "@/components/theme-toggle"
 import Image from "next/image"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
@@ -150,9 +149,6 @@ export default function ProjectsPage() {
 
   return (
     <main className="min-h-screen bg-background">
-      <div className="fixed bottom-4 right-4 z-50">
-        <ThemeToggle />
-      </div>
       <Navbar />
 
       {/* Hero Section */}
@@ -164,7 +160,7 @@ export default function ProjectsPage() {
             fill
             className="object-cover"
           />
-          <div className="absolute inset-0 bg-background/80 dark:bg-background/90" />
+          <div className="absolute inset-0 bg-background/80" />
         </div>
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-5xl mx-auto">
@@ -219,7 +215,7 @@ export default function ProjectsPage() {
       </section>
 
       {/* Projects Grid */}
-      <section className="py-12 md:py-20">
+      <section className="py-12 md:py-24">
         <div className="container mx-auto px-4">
           <motion.div
             className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8"
@@ -233,7 +229,7 @@ export default function ProjectsPage() {
                 variants={item}
                 whileHover={{ y: -10, transition: { duration: 0.2 } }}
                 whileTap={{ scale: 0.98 }}
-                className="bg-card rounded-xl overflow-hidden border border-border h-full flex flex-col transform transition-all duration-300 hover:shadow-xl"
+                className="bg-card rounded-xl overflow-hidden border border-border shadow-card hover:shadow-card-hover transition-shadow duration-200 h-full flex flex-col"
               >
                 <div className="relative h-48 sm:h-60 overflow-hidden">
                   <Image
@@ -289,7 +285,7 @@ export default function ProjectsPage() {
       </section>
 
       {/* Call to Action */}
-      <section className="py-12 md:py-20 bg-primary/10">
+      <section className="py-12 md:py-24 bg-primary/10">
         <div className="container mx-auto px-4">
           <motion.div
             className="max-w-3xl mx-auto text-center"

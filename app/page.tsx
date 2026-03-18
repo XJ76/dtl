@@ -9,7 +9,6 @@ import Services from "@/components/services"
 import Commitment from "@/components/commitment"
 import Contact from "@/components/contact"
 import Footer from "@/components/footer"
-import { ThemeToggle } from "@/components/theme-toggle"
 import Projects from "@/components/projects"
 import Testimonials from "@/components/testimonials"
 
@@ -68,9 +67,6 @@ export default function Home() {
 
   return (
     <main className="min-h-screen bg-background">
-      <div className="fixed bottom-4 right-4 z-50">
-        <ThemeToggle />
-      </div>
       <Navbar />
       {use3D && webGLSupported ? <Hero /> : <HeroFallback />}
       <About />

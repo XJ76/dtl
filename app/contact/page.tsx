@@ -1,6 +1,6 @@
 import Navbar from "@/components/navbar"
 import Footer from "@/components/footer"
-import { ThemeToggle } from "@/components/theme-toggle"
+import PageHero from "@/components/page-hero"
 import Image from "next/image"
 import { Phone, Mail, Clock, MapPin, Send, Building, FileText } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -40,34 +40,17 @@ export default function ContactPage() {
 
   return (
     <main className="min-h-screen bg-background">
-      <div className="fixed bottom-4 right-4 z-50">
-        <ThemeToggle />
-      </div>
       <Navbar />
 
-      {/* Hero Section */}
-      <section className="relative pt-32 pb-20">
-        <div className="absolute inset-0 z-0">
-          <Image
-            src="https://images.unsplash.com/photo-1568992687947-868a62a9f521?auto=format&fit=crop&q=80&w=1920"
-            alt="Contact Background"
-            fill
-            className="object-cover"
-          />
-          <div className="absolute inset-0 bg-background/80 dark:bg-background/90" />
-        </div>
-        <div className="container mx-auto px-4 relative z-10">
-          <div className="max-w-3xl mx-auto text-center">
-            <h1 className="text-4xl md:text-5xl font-bold mb-6">Get in Touch</h1>
-            <p className="text-xl text-muted-foreground">
-              Get in touch with our team to discuss your logistics needs or request a quote.
-            </p>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        title="Get in Touch"
+        description="Get in touch with our team to discuss your logistics needs or request a quote."
+        image="https://images.unsplash.com/photo-1568992687947-868a62a9f521?auto=format&fit=crop&q=80&w=1920"
+        imageAlt="Contact Background"
+      />
 
       {/* Contact Information */}
-      <section className="py-20">
+      <section className="py-16 md:py-24">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
             {contactInfo.map((item, index) => (
@@ -228,7 +211,7 @@ export default function ContactPage() {
       </section>
 
       {/* Offices Section */}
-      <section className="py-20 bg-muted/30">
+      <section className="py-16 md:py-24 bg-muted/30">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold mb-12 text-center">Our Regional Offices</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -252,7 +235,7 @@ export default function ContactPage() {
                 image: "https://images.unsplash.com/photo-1489392191049-fc10c97e64b6?auto=format&fit=crop&q=80&w=1288",
               },
             ].map((office, index) => (
-              <div key={index} className="bg-card rounded-xl overflow-hidden border border-border h-full">
+              <div key={index} className="bg-card rounded-xl overflow-hidden border border-border shadow-card h-full">
                 <div className="relative h-48">
                   <Image src={office.image || "/placeholder.svg"} alt={office.city} fill className="object-cover" />
                   <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent" />

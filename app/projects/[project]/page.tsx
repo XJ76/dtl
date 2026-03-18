@@ -1,6 +1,5 @@
 import Navbar from "@/components/navbar"
 import Footer from "@/components/footer"
-import { ThemeToggle } from "@/components/theme-toggle"
 import Image from "next/image"
 import { Calendar, MapPin, ArrowRight, CheckCircle2, Building, Users, Clock } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -202,23 +201,20 @@ export default function ProjectDetailPage({ params }: { params: { project: strin
 
   return (
     <main className="min-h-screen bg-background">
-      <div className="fixed bottom-4 right-4 z-50">
-        <ThemeToggle />
-      </div>
       <Navbar />
 
       {/* Hero Section */}
-      <section className="relative pt-32 pb-20">
+      <section className="relative pt-28 md:pt-36 pb-16 md:pb-20">
         <div className="absolute inset-0 z-0">
           <Image src={projectData.image || "/placeholder.svg"} alt={projectData.title} fill className="object-cover" />
-          <div className="absolute inset-0 bg-background/80 dark:bg-background/90" />
+          <div className="absolute inset-0 bg-background/80" />
         </div>
-        <div className="container mx-auto px-4 relative z-10">
+        <div className="container mx-auto px-4 lg:px-6 relative z-10">
           <div className="max-w-3xl mx-auto">
-            <div className="inline-block bg-primary text-white px-4 py-1 rounded-full text-sm font-medium mb-6">
+            <div className="inline-block bg-primary text-white px-4 py-1 rounded-full text-sm font-medium mb-5">
               {projectData.category}
             </div>
-            <h1 className="text-4xl md:text-5xl font-bold mb-6">{projectData.title}</h1>
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-5 tracking-tight leading-tight">{projectData.title}</h1>
             <div className="flex flex-wrap items-center text-muted-foreground mb-6 gap-4">
               <div className="flex items-center">
                 <Calendar className="h-5 w-5 mr-2 text-primary" />
@@ -247,11 +243,11 @@ export default function ProjectDetailPage({ params }: { params: { project: strin
       </section>
 
       {/* Project Details */}
-      <section className="py-20">
+      <section className="py-16 md:py-24">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
             <div>
-              <h2 className="text-3xl font-bold mb-6">Project Overview</h2>
+              <h2 className="text-2xl sm:text-3xl font-bold mb-5 tracking-tight">Project Overview</h2>
               <p className="text-muted-foreground mb-8">{projectData.fullDescription}</p>
 
               <h3 className="text-2xl font-semibold mb-4">The Challenge</h3>
@@ -322,7 +318,7 @@ export default function ProjectDetailPage({ params }: { params: { project: strin
       </section>
 
       {/* Related Projects */}
-      <section className="py-20 bg-muted/30">
+      <section className="py-16 md:py-24 bg-muted/30">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold mb-12 text-center">Related Projects</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">

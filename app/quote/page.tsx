@@ -1,6 +1,6 @@
 import Navbar from "@/components/navbar"
 import Footer from "@/components/footer"
-import { ThemeToggle } from "@/components/theme-toggle"
+import PageHero from "@/components/page-hero"
 import Image from "next/image"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -15,34 +15,17 @@ import { Send, TruckIcon, ShipIcon, PackageIcon, WarehouseIcon } from "lucide-re
 export default function QuotePage() {
   return (
     <main className="min-h-screen bg-background">
-      <div className="fixed bottom-4 right-4 z-50">
-        <ThemeToggle />
-      </div>
       <Navbar />
 
-      {/* Hero Section */}
-      <section className="relative pt-32 pb-20">
-        <div className="absolute inset-0 z-0">
-          <Image
-            src="https://images.unsplash.com/photo-1586528116493-ce4c9c05ddbe?auto=format&fit=crop&q=80&w=1920"
-            alt="Quote Request Background"
-            fill
-            className="object-cover"
-          />
-          <div className="absolute inset-0 bg-background/80 dark:bg-background/90" />
-        </div>
-        <div className="container mx-auto px-4 relative z-10">
-          <div className="max-w-3xl mx-auto text-center">
-            <h1 className="text-4xl md:text-5xl font-bold mb-6">Request a Quote</h1>
-            <p className="text-xl text-muted-foreground">
-              Fill out the form below to receive a detailed quote for your logistics needs.
-            </p>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        title="Request a Quote"
+        description="Fill out the form below to receive a detailed quote for your logistics needs."
+        image="https://images.unsplash.com/photo-1586528116493-ce4c9c05ddbe?auto=format&fit=crop&q=80&w=1920"
+        imageAlt="Quote Request Background"
+      />
 
       {/* Quote Form Section */}
-      <section className="py-20">
+      <section className="py-16 md:py-24">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
             <Tabs defaultValue="transport" className="w-full">

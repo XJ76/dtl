@@ -15,7 +15,6 @@ import { notFound } from 'next/navigation';
 
 import Footer from '@/components/footer';
 import Navbar from '@/components/navbar';
-import { ThemeToggle } from '@/components/theme-toggle';
 import { Button } from '@/components/ui/button';
 
 // Define service data
@@ -248,32 +247,29 @@ export default function ServiceDetailPage({ params }: { params: { service: strin
 
   return (
     <main className="min-h-screen bg-background">
-      <div className="fixed bottom-4 right-4 z-50">
-        <ThemeToggle />
-      </div>
       <Navbar />
 
       {/* Hero Section */}
-      <section className="relative pt-32 pb-20">
+      <section className="relative pt-28 md:pt-36 pb-16 md:pb-20">
         <div className="absolute inset-0 z-0">
           <Image src={serviceData.image || "/placeholder.svg"} alt={serviceData.alt} fill className="object-cover" />
-          <div className="absolute inset-0 bg-background/80 dark:bg-background/90" />
+          <div className="absolute inset-0 bg-background/80" />
         </div>
-        <div className="container mx-auto px-4 relative z-10">
+        <div className="container mx-auto px-4 lg:px-6 relative z-10">
           <div className="max-w-3xl mx-auto text-center">
             <div className="text-primary mb-4 flex justify-center">{serviceData.icon}</div>
-            <h1 className="text-4xl md:text-5xl font-bold mb-6">{serviceData.title}</h1>
-            <p className="text-xl text-muted-foreground">{serviceData.description}</p>
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-5 tracking-tight leading-tight">{serviceData.title}</h1>
+            <p className="text-lg md:text-xl text-muted-foreground">{serviceData.description}</p>
           </div>
         </div>
       </section>
 
       {/* Service Details */}
-      <section className="py-20">
+      <section className="py-16 md:py-24">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
             <div>
-              <h2 className="text-3xl font-bold mb-6">Overview</h2>
+              <h2 className="text-2xl sm:text-3xl font-bold mb-5 tracking-tight">Overview</h2>
               <p className="text-muted-foreground mb-8">{serviceData.longDescription}</p>
 
               <h3 className="text-2xl font-semibold mb-4">Key Features</h3>
@@ -337,7 +333,7 @@ export default function ServiceDetailPage({ params }: { params: { service: strin
       </section>
 
       {/* Related Services */}
-      <section className="py-20 bg-muted/30">
+      <section className="py-16 md:py-24 bg-muted/30">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold mb-12 text-center">Related Services</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">

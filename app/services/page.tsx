@@ -14,7 +14,7 @@ import Link from 'next/link';
 
 import Footer from '@/components/footer';
 import Navbar from '@/components/navbar';
-import { ThemeToggle } from '@/components/theme-toggle';
+import PageHero from '@/components/page-hero';
 import { Button } from '@/components/ui/button';
 
 export default function ServicesPage() {
@@ -142,40 +142,23 @@ export default function ServicesPage() {
 
   return (
     <main className="min-h-screen bg-background">
-      <div className="fixed bottom-4 right-4 z-50">
-        <ThemeToggle />
-      </div>
       <Navbar />
 
-      {/* Hero Section */}
-      <section className="relative pt-32 pb-20">
-        <div className="absolute inset-0 z-0">
-          <Image
-            src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&q=80&w=1920"
-            alt="Logistics Services"
-            fill
-            className="object-cover"
-          />
-          <div className="absolute inset-0 bg-background/80 dark:bg-background/90" />
-        </div>
-        <div className="container mx-auto px-4 relative z-10">
-          <div className="max-w-3xl mx-auto text-center">
-            <h1 className="text-4xl md:text-5xl font-bold mb-6">Our Services</h1>
-            <p className="text-xl text-muted-foreground">
-              Comprehensive logistics solutions tailored to your specific needs across Sub-Saharan Africa.
-            </p>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        title="Our Services"
+        description="Comprehensive logistics solutions tailored to your specific needs across Sub-Saharan Africa."
+        image="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&q=80&w=1920"
+        imageAlt="Logistics Services"
+      />
 
       {/* Services Overview */}
-      <section className="py-20">
+      <section className="py-16 md:py-24">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {services.map((service, index) => (
               <div
                 key={service.id}
-                className="bg-card rounded-xl overflow-hidden border border-border h-full flex flex-col"
+                className="bg-card rounded-xl overflow-hidden border border-border shadow-card hover:shadow-card-hover transition-shadow duration-200 h-full flex flex-col"
               >
                 <div className="relative h-48">
                   <Image src={service.image || "/placeholder.svg"} alt={service.alt} fill className="object-cover" />
@@ -211,11 +194,11 @@ export default function ServicesPage() {
       </section>
 
       {/* Why Choose Us */}
-      <section className="py-20 bg-muted/30">
+      <section className="py-16 md:py-24 bg-muted/30">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
-              <h2 className="text-3xl font-bold mb-6">Why Choose Our Services?</h2>
+              <h2 className="text-2xl sm:text-3xl font-bold mb-5 tracking-tight">Why Choose Our Services?</h2>
               <p className="text-muted-foreground mb-6">
                 At DTL International, we differentiate ourselves through our commitment to excellence, reliability, and
                 customer satisfaction. Our comprehensive approach to logistics ensures that your goods are handled with
@@ -276,10 +259,10 @@ export default function ServicesPage() {
       </section>
 
       {/* Call to Action */}
-      <section className="py-20 bg-primary/10">
+      <section className="py-16 md:py-24 bg-primary/10">
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto text-center">
-            <h2 className="text-3xl font-bold mb-6">Ready to Optimize Your Logistics?</h2>
+            <h2 className="text-2xl sm:text-3xl font-bold mb-5 tracking-tight">Ready to Optimize Your Logistics?</h2>
             <p className="text-xl text-muted-foreground mb-8">
               Contact us today to discuss how our comprehensive logistics solutions can benefit your business.
             </p>
