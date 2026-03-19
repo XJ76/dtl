@@ -143,7 +143,7 @@ export default function Hero() {
 
           <motion.div
             initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
+            animate={{ opacity: 1, y: 0 }} 
             transition={{ duration: 0.7, delay: 0.65 }}
             className="hidden lg:grid grid-cols-2 gap-4 self-center"
           >
