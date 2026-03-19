@@ -125,7 +125,7 @@ export default function TrainingPage() {
               icon={Phone}
               size="lg"
               variant="outline"
-              className="border-white text-white hover:bg-white hover:text-primary"
+              className="border-white text-primary hover:bg-white hover:text-primary"
             >
               Contact Training Team
             </ScrollButton>
@@ -319,7 +319,7 @@ export default function TrainingPage() {
                     Ready to register for our training programs or need more information? Contact us today to discuss
                     your training needs.
                   </p>
-                  <div className="space-y-4">
+                  <div className="space-y-4 flex flex-col">
                     <Link href="/training/register">
                       <Button className="w-full" size="lg">
                         <Calendar className="mr-2 h-5 w-5" />

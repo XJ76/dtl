@@ -1,5 +1,6 @@
 "use client"
 
+import { useState, useEffect } from "react"
 import { motion } from "framer-motion"
 import { useInView } from "react-intersection-observer"
 import { ArrowRight } from "lucide-react"
@@ -12,9 +13,15 @@ export default function About() {
     triggerOnce: true,
     threshold: 0.1,
   })
+  const [mounted, setMounted] = useState(false)
+
+  useEffect(() => {
+    setMounted(true)
+  }, [])
 
   return (
     <section id="about" className="py-20 md:py-28 bg-white" ref={ref}>
+      {mounted && (
       <div className="container mx-auto px-4">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
           {/* Left — Image with stat overlay */}
@@ -99,6 +106,7 @@ export default function About() {
           </motion.div>
         </div>
       </div>
+      )}
     </section>
   )
 }

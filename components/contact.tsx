@@ -2,7 +2,7 @@
 
 import type React from "react"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { motion } from "framer-motion"
 import { useInView } from "react-intersection-observer"
 import { Phone, Mail, Clock, MapPin, Send, ArrowRight } from "lucide-react"
@@ -20,6 +20,12 @@ export default function Contact() {
     triggerOnce: true,
     threshold: 0.1,
   })
+
+  const [mounted, setMounted] = useState(false)
+
+  useEffect(() => {
+    setMounted(true)
+  }, [])
 
   const [formData, setFormData] = useState({
     name: "",
@@ -65,6 +71,7 @@ export default function Contact() {
 
   return (
     <section id="contact" className="py-20 md:py-28 bg-white" ref={ref}>
+      {mounted && (
       <div className="container mx-auto px-4">
         {/* Section Header */}
         <motion.div
@@ -208,6 +215,7 @@ export default function Contact() {
           </motion.div>
         </div>
       </div>
+      )}
     </section>
   )
 }

@@ -4,7 +4,7 @@ import { motion } from "framer-motion"
 import { useInView } from "react-intersection-observer"
 import Image from "next/image"
 import { Quote, ChevronLeft, ChevronRight } from "lucide-react"
-import { useState } from "react"
+import { useState, useEffect } from "react"
 
 export default function Testimonials() {
   const [ref, inView] = useInView({
@@ -13,6 +13,11 @@ export default function Testimonials() {
   })
 
   const [activeIndex, setActiveIndex] = useState(0)
+  const [mounted, setMounted] = useState(false)
+
+  useEffect(() => {
+    setMounted(true)
+  }, [])
 
   const testimonials = [
     {
@@ -51,6 +56,7 @@ export default function Testimonials() {
 
   return (
     <section className="py-20 md:py-28 bg-muted/30" ref={ref}>
+      {mounted && (
       <div className="container mx-auto px-4">
         {/* Section Header */}
         <motion.div
@@ -136,6 +142,7 @@ export default function Testimonials() {
           </div>
         </div>
       </div>
+      )}
     </section>
   )
 }

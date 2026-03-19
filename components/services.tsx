@@ -46,7 +46,7 @@ export default function Services() {
         "Expedited delivery services",
         "Global network coverage",
       ],
-      image: "https://images.unsplash.com/photo-1577396682757-8cb5798c1f55?auto=format&fit=crop&q=80&w=1920",
+      image: "https://images.unsplash.com/photo-1578575437130-527eed3abbec?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       alt: "Container Ship at Port",
     },
     {
@@ -94,7 +94,7 @@ export default function Services() {
         "Project planning and execution",
         "Risk assessment and management",
       ],
-      image: "https://images.unsplash.com/photo-1626455613744-39c3e6ec4e7e?auto=format&fit=crop&q=80&w=1920",
+      image: "https://images.unsplash.com/photo-1493946740644-2d8a1f1a6aff?q=80&w=1190&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       alt: "Heavy Lift Operation",
     },
     {
@@ -110,13 +110,14 @@ export default function Services() {
         "Inventory optimization",
         "Performance analytics",
       ],
-      image: "https://images.unsplash.com/photo-1586528116493-ce4c9c05ddbe?auto=format&fit=crop&q=80&w=1920",
+      image: "https://images.unsplash.com/photo-1723134085573-67cbef4d5bd0?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       alt: "Supply Chain Management",
     },
   ]
 
   return (
     <section id="services" className="py-20 md:py-28 bg-muted/30" ref={ref}>
+      {mounted && (
       <div className="container mx-auto px-4">
         {/* Section Header */}
         <motion.div
@@ -214,6 +215,7 @@ export default function Services() {
           ))}
         </Tabs>
       </div>
+      )}
     </section>
   )
 }
