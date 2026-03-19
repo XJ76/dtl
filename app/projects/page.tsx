@@ -72,7 +72,7 @@ export default function ProjectsPage() {
       title: "Mining Equipment Transport",
       description:
         "Successfully transported heavy mining equipment to a remote location in the Democratic Republic of Congo, overcoming significant logistical challenges.",
-      image: "https://images.unsplash.com/photo-1626455613744-39c3e6ec4e7e?auto=format&fit=crop&q=80&w=1920",
+      image: "https://images.unsplash.com/photo-1523848309072-c199db53f137?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       category: "Heavy Lift",
       location: "Democratic Republic of Congo",
       date: "January 2023",
@@ -102,7 +102,7 @@ export default function ProjectsPage() {
       title: "Agricultural Equipment Import",
       description:
         "Managed the customs clearance and transport of agricultural machinery for a large-scale farming initiative in Zambia.",
-      image: "https://images.unsplash.com/photo-1592982537447-7440770faae9?auto=format&fit=crop&q=80&w=1920",
+      image: "https://images.unsplash.com/photo-1621470778644-98bfef3a63d7?q=80&w=1172&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       category: "Customs & Transport",
       location: "Zambia",
       date: "July 2023",
@@ -112,7 +112,7 @@ export default function ProjectsPage() {
       title: "Retail Distribution Network",
       description:
         "Developed and implemented an efficient distribution network for a major retail chain expanding across Southern Africa.",
-      image: "https://images.unsplash.com/photo-1586528116493-ce4c9c05ddbe?auto=format&fit=crop&q=80&w=1920",
+      image: "https://images.unsplash.com/photo-1567958451986-2de427a4a0be?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       category: "Distribution Network",
       location: "Southern Africa",
       date: "September 2023",
@@ -122,7 +122,7 @@ export default function ProjectsPage() {
       title: "Oil & Gas Equipment Transport",
       description:
         "Coordinated the multi-modal transport of specialized oil and gas equipment to an offshore drilling site in Angola.",
-      image: "https://images.unsplash.com/photo-1518544866330-3b71bed2d1c9?auto=format&fit=crop&q=80&w=1920",
+      image: "https://images.unsplash.com/photo-1541434906604-62e6f6fed8e9?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       category: "Project Cargo",
       location: "Angola",
       date: "November 2023",
