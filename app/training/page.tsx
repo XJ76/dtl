@@ -125,7 +125,7 @@ export default function TrainingPage() {
               icon={Phone}
               size="lg"
               variant="outline"
-              className="border-white text-white hover:bg-white hover:text-primary"
+              className="border-white hover:bg-white hover:text-primary"
             >
               Contact Training Team
             </ScrollButton>
