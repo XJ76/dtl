@@ -3,7 +3,7 @@
 import { motion } from "framer-motion"
 import { useInView } from "react-intersection-observer"
 import Image from "next/image"
-import { Quote } from "lucide-react"
+import { Quote, ChevronLeft, ChevronRight } from "lucide-react"
 import { useState } from "react"
 
 export default function Testimonials() {
@@ -42,58 +42,60 @@ export default function Testimonials() {
   ]
 
   const nextTestimonial = () => {
-    setActiveIndex((prevIndex) => (prevIndex + 1) % testimonials.length)
+    setActiveIndex((prev) => (prev + 1) % testimonials.length)
   }
 
   const prevTestimonial = () => {
-    setActiveIndex((prevIndex) => (prevIndex - 1 + testimonials.length) % testimonials.length)
+    setActiveIndex((prev) => (prev - 1 + testimonials.length) % testimonials.length)
   }
 
   return (
-    <section className="py-16 md:py-24" ref={ref}>
+    <section className="py-20 md:py-28 bg-muted/30" ref={ref}>
       <div className="container mx-auto px-4">
+        {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-12 md:mb-16"
+          className="mb-10 md:mb-14"
         >
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 tracking-tight">What Our Clients Say</h2>
-          <div className="w-16 h-1 bg-primary mx-auto mb-5"></div>
-          <p className="text-muted-foreground max-w-3xl mx-auto">
-            Hear from our satisfied clients about their experience working with DTL International.
-          </p>
+          <p className="text-primary text-xs font-semibold tracking-[0.2em] uppercase mb-3">Testimonials</p>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight leading-[1.1] max-w-xl">
+            What Our Clients Say
+          </h2>
         </motion.div>
 
-        <div className="max-w-4xl mx-auto">
+        {/* Testimonial Card */}
+        <div className="max-w-5xl">
           <div className="relative">
             {testimonials.map((testimonial, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: index === activeIndex ? 1 : 0 }}
-                transition={{ duration: 0.5 }}
-                className={`${
-                  index === activeIndex ? "block" : "hidden"
-                } bg-card p-8 md:p-12 rounded-xl border border-border shadow-card`}
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: index === activeIndex ? 1 : 0, x: index === activeIndex ? 0 : 20 }}
+                transition={{ duration: 0.4 }}
+                className={`${index === activeIndex ? "block" : "hidden"}`}
               >
-                <div className="flex flex-col md:flex-row items-center gap-8">
-                  <div className="relative w-24 h-24 md:w-32 md:h-32 rounded-full overflow-hidden flex-shrink-0">
+                <div className="grid grid-cols-1 md:grid-cols-[auto_1fr] gap-8 items-start">
+                  {/* Avatar */}
+                  <div className="relative w-16 h-16 md:w-20 md:h-20 rounded-2xl overflow-hidden flex-shrink-0">
                     <Image
-                      src={testimonial.image || "/placeholder.svg"}
+                      src={testimonial.image}
                       alt={testimonial.author}
                       fill
                       className="object-cover"
                     />
                   </div>
-                  <div className="flex-grow">
-                    <div className="text-primary mb-4">
-                      <Quote className="h-8 w-8" />
-                    </div>
-                    <p className="text-lg md:text-xl italic mb-6">{testimonial.quote}</p>
+
+                  {/* Content */}
+                  <div>
+                    <Quote className="h-8 w-8 text-primary/20 mb-4" />
+                    <p className="text-lg md:text-xl leading-relaxed mb-6 text-foreground/90">
+                      {testimonial.quote}
+                    </p>
                     <div>
-                      <h4 className="font-semibold text-lg">{testimonial.author}</h4>
-                      <p className="text-muted-foreground">
+                      <h4 className="font-semibold text-sm">{testimonial.author}</h4>
+                      <p className="text-muted-foreground text-xs">
                         {testimonial.position}, {testimonial.company}
                       </p>
                     </div>
@@ -102,16 +104,34 @@ export default function Testimonials() {
               </motion.div>
             ))}
 
-            {/* Navigation buttons */}
-            <div className="flex justify-center mt-8 space-x-2">
-              {testimonials.map((_, index) => (
-                <button
-                  key={index}
-                  onClick={() => setActiveIndex(index)}
-                  className={`w-3 h-3 rounded-full ${index === activeIndex ? "bg-primary" : "bg-muted-foreground/30"}`}
-                  aria-label={`Go to testimonial ${index + 1}`}
-                />
-              ))}
+            {/* Navigation */}
+            <div className="flex items-center gap-4 mt-8">
+              <button
+                onClick={prevTestimonial}
+                className="h-10 w-10 rounded-full border border-border flex items-center justify-center hover:bg-muted transition-colors"
+                aria-label="Previous testimonial"
+              >
+                <ChevronLeft className="h-4 w-4" />
+              </button>
+              <div className="flex gap-2">
+                {testimonials.map((_, index) => (
+                  <button
+                    key={index}
+                    onClick={() => setActiveIndex(index)}
+                    className={`h-2 rounded-full transition-all duration-300 ${
+                      index === activeIndex ? "w-8 bg-primary" : "w-2 bg-muted-foreground/20"
+                    }`}
+                    aria-label={`Go to testimonial ${index + 1}`}
+                  />
+                ))}
+              </div>
+              <button
+                onClick={nextTestimonial}
+                className="h-10 w-10 rounded-full border border-border flex items-center justify-center hover:bg-muted transition-colors"
+                aria-label="Next testimonial"
+              >
+                <ChevronRight className="h-4 w-4" />
+              </button>
             </div>
           </div>
         </div>
