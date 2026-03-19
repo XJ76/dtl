@@ -292,10 +292,10 @@ export default function TrainingProgramPage({ params }: { params: { program: str
       <Navbar />
 
       {/* Hero Section */}
-      <section className="relative pt-28 md:pt-36 pb-16 md:pb-20 overflow-hidden">
+      <section className="relative pt-28 md:pt-36 pb-16 md:pb-24 overflow-hidden">
         <div className="absolute inset-0 z-0">
           <Image src={program.image || "/placeholder.svg"} alt={program.title} fill className="object-cover" priority />
-          <div className="absolute inset-0 bg-gradient-to-r from-primary/80 to-primary/60" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0f172a]/90 via-[#0f172a]/80 to-[#0f172a]/70" />
         </div>
 
         <div className="container mx-auto px-4 relative z-10 text-center text-white">
@@ -303,18 +303,18 @@ export default function TrainingProgramPage({ params }: { params: { program: str
             <ArrowLeft className="mr-2 h-4 w-4" />
             Back to Training Programs
           </Link>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 tracking-tight">{program.title}</h1>
-          <p className="text-xl mb-6 max-w-3xl mx-auto">{program.description}</p>
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 tracking-tight leading-[1.1]">{program.title}</h1>
+          <p className="text-xl mb-6 max-w-3xl mx-auto text-white/70">{program.description}</p>
           <div className="flex flex-wrap justify-center gap-4 mb-6">
-            <Badge className="bg-white/20 text-white text-lg px-4 py-2">
+            <Badge className="bg-white/20 backdrop-blur-sm text-white text-lg px-4 py-2 rounded-full border-0">
               <Clock className="mr-2 h-4 w-4" />
               {program.duration}
             </Badge>
-            <Badge className="bg-white/20 text-white text-lg px-4 py-2">
+            <Badge className="bg-white/20 backdrop-blur-sm text-white text-lg px-4 py-2 rounded-full border-0">
               <Target className="mr-2 h-4 w-4" />
               {program.level}
             </Badge>
-            <Badge className="bg-white/20 text-white text-lg px-4 py-2">
+            <Badge className="bg-white/20 backdrop-blur-sm text-white text-lg px-4 py-2 rounded-full border-0">
               <BookOpen className="mr-2 h-4 w-4" />
               {program.category}
             </Badge>
@@ -327,12 +327,12 @@ export default function TrainingProgramPage({ params }: { params: { program: str
         </div>
       </section>
 
-      <div className="container mx-auto px-4 py-16">
+      <div className="container mx-auto px-4 py-20 md:py-28">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Main Content */}
           <div className="lg:col-span-2 space-y-8">
             {/* Learning Objectives */}
-            <Card>
+            <Card className="rounded-2xl border-border/50">
               <CardHeader>
                 <CardTitle className="flex items-center text-2xl">
                   <Target className="mr-3 h-6 w-6 text-primary" />
@@ -352,7 +352,7 @@ export default function TrainingProgramPage({ params }: { params: { program: str
             </Card>
 
             {/* Curriculum */}
-            <Card>
+            <Card className="rounded-2xl border-border/50">
               <CardHeader>
                 <CardTitle className="flex items-center text-2xl">
                   <BookOpen className="mr-3 h-6 w-6 text-primary" />
@@ -410,7 +410,7 @@ export default function TrainingProgramPage({ params }: { params: { program: str
           {/* Sidebar */}
           <div className="space-y-6">
             {/* Quick Info */}
-            <Card>
+            <Card className="rounded-2xl border-border/50">
               <CardHeader>
                 <CardTitle>Program Details</CardTitle>
               </CardHeader>
@@ -444,7 +444,7 @@ export default function TrainingProgramPage({ params }: { params: { program: str
             </Card>
 
             {/* Upcoming Sessions */}
-            <Card>
+            <Card className="rounded-2xl border-border/50">
               <CardHeader>
                 <CardTitle>Upcoming Sessions</CardTitle>
               </CardHeader>
@@ -479,7 +479,7 @@ export default function TrainingProgramPage({ params }: { params: { program: str
             </Card>
 
             {/* Contact Info */}
-            <Card>
+            <Card className="rounded-2xl border-border/50">
               <CardHeader>
                 <CardTitle>Need Help?</CardTitle>
               </CardHeader>
