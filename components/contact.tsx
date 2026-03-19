@@ -5,13 +5,11 @@ import type React from "react"
 import { useState } from "react"
 import { motion } from "framer-motion"
 import { useInView } from "react-intersection-observer"
-import { Phone, Mail, Clock, MapPin, Send } from "lucide-react"
+import { Phone, Mail, Clock, MapPin, Send, ArrowRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Label } from "@/components/ui/label"
-import { Card, CardContent } from "@/components/ui/card"
-import Image from "next/image"
 
 export default function Contact() {
   const whatsappMessage = "Hello DTL International, I would like assistance with your logistics services."
@@ -37,11 +35,8 @@ export default function Contact() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    // Form submission logic would go here
     console.log("Form submitted:", formData)
-    // Reset form
     setFormData({ name: "", email: "", subject: "", message: "" })
-    // Show success message
     alert("Thank you for your message. We'll get back to you soon!")
   }
 
@@ -69,106 +64,88 @@ export default function Contact() {
   ]
 
   return (
-    <section id="contact" className="py-20 relative" ref={ref}>
-      {/* Background Image with Overlay */}
-      <div className="absolute inset-0 z-0">
-        <Image
-          src="https://images.unsplash.com/photo-1568992687947-868a62a9f521?auto=format&fit=crop&q=80&w=1920"
-          alt="Contact Background"
-          fill
-          className="object-cover"
-        />
-        <div className="absolute inset-0 bg-background/90 dark:bg-background/95" />
-      </div>
-
-      <div className="container mx-auto px-4 relative z-10">
+    <section id="contact" className="py-20 md:py-28 bg-white" ref={ref}>
+      <div className="container mx-auto px-4">
+        {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          className="mb-10 md:mb-14"
         >
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">Contact Us</h2>
-          <div className="w-20 h-1 bg-primary mx-auto mb-6"></div>
-          <p className="text-muted-foreground max-w-3xl mx-auto">
-            Have questions or need a quote? Reach out to our team and we'll get back to you as soon as possible.
-          </p>
+          <p className="text-primary text-xs font-semibold tracking-[0.2em] uppercase mb-3">Get In Touch</p>
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight leading-[1.1] max-w-xl">
+              Contact Us
+            </h2>
+            <p className="text-muted-foreground text-sm md:text-base max-w-md">
+              Have questions or need a quote? Reach out to our team and we'll get back to you as soon as possible.
+            </p>
+          </div>
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 lg:gap-12">
+          {/* Left — Contact info */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             animate={inView ? { opacity: 1, x: 0 } : { opacity: 0, x: -30 }}
             transition={{ duration: 0.6, delay: 0.2 }}
+            className="lg:col-span-2 space-y-4"
           >
-            <h3 className="text-2xl font-semibold mb-6">Get in Touch</h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-              {contactInfo.map((item, index) => (
-                <Card key={index} className="bg-card/80 backdrop-blur-sm">
-                  <CardContent className="p-6 flex items-start">
-                    <div className="mr-4 text-primary">{item.icon}</div>
-                    <div>
-                      <h4 className="font-medium">{item.title}</h4>
-                      {item.title === "Phone" ? (
-                        <div className="flex flex-col gap-1">
-                          <a
-                            href={whatsappLink}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-muted-foreground hover:text-primary transition-colors"
-                          >
-                            +260 976789125
-                          </a>
-                          <a
-                            href={whatsappLinkAlt}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-muted-foreground hover:text-primary transition-colors"
-                          >
-                            +255 740688688
-                          </a>
-                          <p className="text-xs text-muted-foreground">Chat with us on WhatsApp</p>
-                        </div>
-                      ) : (
-                        <p className="text-muted-foreground">{item.details}</p>
-                      )}
+            {contactInfo.map((item, index) => (
+              <div
+                key={index}
+                className="flex items-start gap-4 p-5 rounded-2xl bg-muted/40 border border-border/50"
+              >
+                <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
+                  <div className="text-primary">{item.icon}</div>
+                </div>
+                <div>
+                  <h4 className="text-sm font-semibold mb-1">{item.title}</h4>
+                  {item.title === "Phone" ? (
+                    <div className="flex flex-col gap-0.5">
+                      <a
+                        href={whatsappLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-muted-foreground text-sm hover:text-primary transition-colors"
+                      >
+                        +260 976789125
+                      </a>
+                      <a
+                        href={whatsappLinkAlt}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-muted-foreground text-sm hover:text-primary transition-colors"
+                      >
+                        +255 740688688
+                      </a>
+                      <p className="text-xs text-muted-foreground/70 mt-0.5">Chat with us on WhatsApp</p>
                     </div>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-
-            <div className="bg-card/80 backdrop-blur-sm rounded-xl p-6 border border-border">
-              <h4 className="font-semibold mb-4">Our Location</h4>
-              <div className="aspect-video relative rounded-lg overflow-hidden">
-                <Image
-                  src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&q=80&w=1920"
-                  alt="DTL International Location Map"
-                  fill
-                  className="object-cover"
-                />
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="bg-primary/80 text-white p-3 rounded-full">
-                    <MapPin className="h-6 w-6" />
-                  </div>
+                  ) : (
+                    <p className="text-muted-foreground text-sm">{item.details}</p>
+                  )}
                 </div>
               </div>
-            </div>
+            ))}
           </motion.div>
 
+          {/* Right — Form */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             animate={inView ? { opacity: 1, x: 0 } : { opacity: 0, x: 30 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
+            transition={{ duration: 0.6, delay: 0.3 }}
+            className="lg:col-span-3"
           >
-            <h3 className="text-2xl font-semibold mb-6">Send Us a Message</h3>
             <form
               onSubmit={handleSubmit}
-              className="space-y-6 bg-card/80 backdrop-blur-sm p-8 rounded-xl border border-border"
+              className="bg-muted/30 p-6 md:p-8 rounded-2xl border border-border/50 space-y-5"
             >
-              <div className="grid grid-cols-1 gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div className="space-y-2">
-                  <Label htmlFor="name">Your Name</Label>
+                  <Label htmlFor="name" className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                    Your Name
+                  </Label>
                   <Input
                     id="name"
                     name="name"
@@ -176,11 +153,13 @@ export default function Contact() {
                     value={formData.name}
                     onChange={handleChange}
                     required
-                    className="bg-background/50"
+                    className="rounded-xl bg-white border-border/50 h-11"
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="email">Your Email</Label>
+                  <Label htmlFor="email" className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                    Your Email
+                  </Label>
                   <Input
                     id="email"
                     name="email"
@@ -189,38 +168,42 @@ export default function Contact() {
                     value={formData.email}
                     onChange={handleChange}
                     required
-                    className="bg-background/50"
+                    className="rounded-xl bg-white border-border/50 h-11"
                   />
                 </div>
-                <div className="space-y-2">
-                  <Label htmlFor="subject">Subject</Label>
-                  <Input
-                    id="subject"
-                    name="subject"
-                    placeholder="How can we help you?"
-                    value={formData.subject}
-                    onChange={handleChange}
-                    required
-                    className="bg-background/50"
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="message">Message</Label>
-                  <Textarea
-                    id="message"
-                    name="message"
-                    placeholder="Your message here..."
-                    rows={5}
-                    value={formData.message}
-                    onChange={handleChange}
-                    required
-                    className="bg-background/50"
-                  />
-                </div>
-                <Button type="submit" className="bg-primary hover:bg-primary/90 w-full">
-                  Send Message <Send className="ml-2 h-4 w-4" />
-                </Button>
               </div>
+              <div className="space-y-2">
+                <Label htmlFor="subject" className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                  Subject
+                </Label>
+                <Input
+                  id="subject"
+                  name="subject"
+                  placeholder="How can we help you?"
+                  value={formData.subject}
+                  onChange={handleChange}
+                  required
+                  className="rounded-xl bg-white border-border/50 h-11"
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="message" className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                  Message
+                </Label>
+                <Textarea
+                  id="message"
+                  name="message"
+                  placeholder="Your message here..."
+                  rows={5}
+                  value={formData.message}
+                  onChange={handleChange}
+                  required
+                  className="rounded-xl bg-white border-border/50 resize-none"
+                />
+              </div>
+              <Button type="submit" size="lg" className="w-full text-sm font-semibold">
+                Send Message <Send className="ml-2 h-4 w-4" />
+              </Button>
             </form>
           </motion.div>
         </div>

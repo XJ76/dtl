@@ -15,7 +15,6 @@ import { notFound } from 'next/navigation';
 
 import Footer from '@/components/footer';
 import Navbar from '@/components/navbar';
-import { ThemeToggle } from '@/components/theme-toggle';
 import { Button } from '@/components/ui/button';
 
 // Define service data
@@ -248,32 +247,30 @@ export default function ServiceDetailPage({ params }: { params: { service: strin
 
   return (
     <main className="min-h-screen bg-background">
-      <div className="fixed bottom-4 right-4 z-50">
-        <ThemeToggle />
-      </div>
       <Navbar />
 
       {/* Hero Section */}
-      <section className="relative pt-32 pb-20">
+      <section className="relative pt-28 md:pt-36 pb-16 md:pb-24">
         <div className="absolute inset-0 z-0">
           <Image src={serviceData.image || "/placeholder.svg"} alt={serviceData.alt} fill className="object-cover" />
-          <div className="absolute inset-0 bg-background/80 dark:bg-background/90" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0f172a]/90 via-[#0f172a]/80 to-[#0f172a]/70" />
         </div>
-        <div className="container mx-auto px-4 relative z-10">
+        <div className="container mx-auto px-4 lg:px-6 relative z-10">
           <div className="max-w-3xl mx-auto text-center">
-            <div className="text-primary mb-4 flex justify-center">{serviceData.icon}</div>
-            <h1 className="text-4xl md:text-5xl font-bold mb-6">{serviceData.title}</h1>
-            <p className="text-xl text-muted-foreground">{serviceData.description}</p>
+            <div className="text-white mb-4 flex justify-center">{serviceData.icon}</div>
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-5 tracking-tight leading-[1.1] text-white">{serviceData.title}</h1>
+            <p className="text-lg md:text-xl text-white/70">{serviceData.description}</p>
           </div>
         </div>
       </section>
 
       {/* Service Details */}
-      <section className="py-20">
+      <section className="py-20 md:py-28">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
             <div>
-              <h2 className="text-3xl font-bold mb-6">Overview</h2>
+              <p className="text-primary text-xs font-semibold tracking-[0.2em] uppercase mb-3">Service Details</p>
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-5 tracking-tight leading-[1.1]">Overview</h2>
               <p className="text-muted-foreground mb-8">{serviceData.longDescription}</p>
 
               <h3 className="text-2xl font-semibold mb-4">Key Features</h3>
@@ -311,7 +308,7 @@ export default function ServiceDetailPage({ params }: { params: { service: strin
             </div>
 
             <div className="space-y-6">
-              <div className="relative h-[400px] rounded-xl overflow-hidden shadow-xl">
+              <div className="relative h-[400px] rounded-2xl overflow-hidden shadow-xl">
                 <Image
                   src={serviceData.image || "/placeholder.svg"}
                   alt={serviceData.alt}
@@ -321,7 +318,7 @@ export default function ServiceDetailPage({ params }: { params: { service: strin
               </div>
               <div className="grid grid-cols-2 gap-6">
                 {serviceData.additionalImages.map((image, idx) => (
-                  <div key={idx} className="relative h-[200px] rounded-xl overflow-hidden shadow-xl">
+                  <div key={idx} className="relative h-[200px] rounded-2xl overflow-hidden shadow-xl">
                     <Image
                       src={image || "/placeholder.svg"}
                       alt={`${serviceData.title} - Additional Image ${idx + 1}`}
@@ -337,15 +334,18 @@ export default function ServiceDetailPage({ params }: { params: { service: strin
       </section>
 
       {/* Related Services */}
-      <section className="py-20 bg-muted/30">
+      <section className="py-20 md:py-28 bg-[#0f172a]">
         <div className="container mx-auto px-4">
-          <h2 className="text-3xl font-bold mb-12 text-center">Related Services</h2>
+          <div className="text-center mb-12">
+            <p className="text-primary text-xs font-semibold tracking-[0.2em] uppercase mb-3">Explore More</p>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 text-white tracking-tight leading-[1.1]">Related Services</h2>
+          </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {Object.entries(servicesData)
               .filter(([key]) => key !== service)
               .slice(0, 3)
               .map(([key, relatedService]) => (
-                <div key={key} className="bg-card rounded-xl overflow-hidden border border-border">
+                <div key={key} className="bg-white/5 backdrop-blur-sm rounded-2xl overflow-hidden border border-white/10">
                   <div className="relative h-48">
                     <Image
                       src={relatedService.image || "/placeholder.svg"}
@@ -362,10 +362,10 @@ export default function ServiceDetailPage({ params }: { params: { service: strin
                     </div>
                   </div>
                   <div className="p-6">
-                    <h3 className="text-xl font-semibold mb-3">{relatedService.title}</h3>
-                    <p className="text-muted-foreground mb-4 line-clamp-2">{relatedService.description}</p>
+                    <h3 className="text-xl font-semibold mb-3 text-white">{relatedService.title}</h3>
+                    <p className="text-white/60 mb-4 line-clamp-2">{relatedService.description}</p>
                     <Link href={`/services/${key}`}>
-                      <Button variant="outline" className="w-full">
+                      <Button variant="outline" className="w-full border-white/20 text-white hover:bg-white/10">
                         Learn More
                       </Button>
                     </Link>

@@ -1,6 +1,5 @@
 import Navbar from "@/components/navbar"
 import Footer from "@/components/footer"
-import { ThemeToggle } from "@/components/theme-toggle"
 import Image from "next/image"
 import { Calendar, MapPin, ArrowRight, CheckCircle2, Building, Users, Clock } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -202,56 +201,54 @@ export default function ProjectDetailPage({ params }: { params: { project: strin
 
   return (
     <main className="min-h-screen bg-background">
-      <div className="fixed bottom-4 right-4 z-50">
-        <ThemeToggle />
-      </div>
       <Navbar />
 
       {/* Hero Section */}
-      <section className="relative pt-32 pb-20">
+      <section className="relative pt-28 md:pt-36 pb-16 md:pb-24">
         <div className="absolute inset-0 z-0">
           <Image src={projectData.image || "/placeholder.svg"} alt={projectData.title} fill className="object-cover" />
-          <div className="absolute inset-0 bg-background/80 dark:bg-background/90" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0f172a]/90 via-[#0f172a]/80 to-[#0f172a]/70" />
         </div>
-        <div className="container mx-auto px-4 relative z-10">
+        <div className="container mx-auto px-4 lg:px-6 relative z-10">
           <div className="max-w-3xl mx-auto">
-            <div className="inline-block bg-primary text-white px-4 py-1 rounded-full text-sm font-medium mb-6">
+            <div className="inline-block bg-primary text-primary-foreground text-xs font-semibold tracking-[0.2em] uppercase px-5 py-2 rounded-full mb-5">
               {projectData.category}
             </div>
-            <h1 className="text-4xl md:text-5xl font-bold mb-6">{projectData.title}</h1>
-            <div className="flex flex-wrap items-center text-muted-foreground mb-6 gap-4">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-5 tracking-tight leading-[1.1] text-white">{projectData.title}</h1>
+            <div className="flex flex-wrap items-center text-white/60 mb-6 gap-4">
               <div className="flex items-center">
                 <Calendar className="h-5 w-5 mr-2 text-primary" />
-                <span>{projectData.date}</span>
+                <span className="text-white/70">{projectData.date}</span>
               </div>
               <div className="flex items-center">
                 <MapPin className="h-5 w-5 mr-2 text-primary" />
-                <span>{projectData.location}</span>
+                <span className="text-white/70">{projectData.location}</span>
               </div>
               <div className="flex items-center">
                 <Building className="h-5 w-5 mr-2 text-primary" />
-                <span>{projectData.client}</span>
+                <span className="text-white/70">{projectData.client}</span>
               </div>
               <div className="flex items-center">
                 <Clock className="h-5 w-5 mr-2 text-primary" />
-                <span>{projectData.duration}</span>
+                <span className="text-white/70">{projectData.duration}</span>
               </div>
               <div className="flex items-center">
                 <Users className="h-5 w-5 mr-2 text-primary" />
-                <span>{projectData.team}</span>
+                <span className="text-white/70">{projectData.team}</span>
               </div>
             </div>
-            <p className="text-xl">{projectData.description}</p>
+            <p className="text-xl text-white/80">{projectData.description}</p>
           </div>
         </div>
       </section>
 
       {/* Project Details */}
-      <section className="py-20">
+      <section className="py-20 md:py-28">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
             <div>
-              <h2 className="text-3xl font-bold mb-6">Project Overview</h2>
+              <p className="text-primary text-xs font-semibold tracking-[0.2em] uppercase mb-3">Case Study</p>
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-5 tracking-tight leading-[1.1]">Project Overview</h2>
               <p className="text-muted-foreground mb-8">{projectData.fullDescription}</p>
 
               <h3 className="text-2xl font-semibold mb-4">The Challenge</h3>
@@ -296,7 +293,7 @@ export default function ProjectDetailPage({ params }: { params: { project: strin
             </div>
 
             <div className="space-y-6">
-              <div className="relative h-[400px] rounded-xl overflow-hidden shadow-xl">
+              <div className="relative h-[400px] rounded-2xl overflow-hidden shadow-xl">
                 <Image
                   src={projectData.image || "/placeholder.svg"}
                   alt={projectData.title}
@@ -306,7 +303,7 @@ export default function ProjectDetailPage({ params }: { params: { project: strin
               </div>
               <div className="grid grid-cols-2 gap-6">
                 {projectData.gallery.map((image, idx) => (
-                  <div key={idx} className="relative h-[200px] rounded-xl overflow-hidden shadow-xl">
+                  <div key={idx} className="relative h-[200px] rounded-2xl overflow-hidden shadow-xl">
                     <Image
                       src={image || "/placeholder.svg"}
                       alt={`${projectData.title} - Gallery Image ${idx + 1}`}
@@ -322,15 +319,18 @@ export default function ProjectDetailPage({ params }: { params: { project: strin
       </section>
 
       {/* Related Projects */}
-      <section className="py-20 bg-muted/30">
+      <section className="py-20 md:py-28 bg-[#0f172a]">
         <div className="container mx-auto px-4">
-          <h2 className="text-3xl font-bold mb-12 text-center">Related Projects</h2>
+          <div className="text-center mb-12">
+            <p className="text-primary text-xs font-semibold tracking-[0.2em] uppercase mb-3">More Projects</p>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight leading-[1.1]">Related Projects</h2>
+          </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {Object.entries(projectsData)
               .filter(([key]) => key !== project)
               .slice(0, 3)
               .map(([key, relatedProject]) => (
-                <div key={key} className="bg-card rounded-xl overflow-hidden border border-border">
+                <div key={key} className="bg-white/5 backdrop-blur-sm rounded-2xl overflow-hidden border border-white/10">
                   <div className="relative h-48">
                     <Image
                       src={relatedProject.image || "/placeholder.svg"}
@@ -343,16 +343,16 @@ export default function ProjectDetailPage({ params }: { params: { project: strin
                     </div>
                   </div>
                   <div className="p-6">
-                    <h3 className="text-xl font-semibold mb-3">{relatedProject.title}</h3>
-                    <div className="flex items-center text-muted-foreground mb-4 text-sm">
+                    <h3 className="text-xl font-semibold mb-3 text-white">{relatedProject.title}</h3>
+                    <div className="flex items-center text-white/50 mb-4 text-sm">
                       <Calendar className="h-4 w-4 mr-2" />
                       <span className="mr-4">{relatedProject.date}</span>
                       <MapPin className="h-4 w-4 mr-2" />
                       <span>{relatedProject.location}</span>
                     </div>
-                    <p className="text-muted-foreground mb-4 line-clamp-2">{relatedProject.description}</p>
+                    <p className="text-white/60 mb-4 line-clamp-2">{relatedProject.description}</p>
                     <Link href={`/projects/${key}`}>
-                      <Button variant="outline" className="w-full">
+                      <Button variant="outline" className="w-full border-white/20 text-white hover:bg-white/10">
                         View Project Details <ArrowRight className="ml-2 h-4 w-4" />
                       </Button>
                     </Link>

@@ -2,7 +2,6 @@
 
 import Navbar from "@/components/navbar"
 import Footer from "@/components/footer"
-import { ThemeToggle } from "@/components/theme-toggle"
 import Image from "next/image"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
@@ -150,9 +149,6 @@ export default function ProjectsPage() {
 
   return (
     <main className="min-h-screen bg-background">
-      <div className="fixed bottom-4 right-4 z-50">
-        <ThemeToggle />
-      </div>
       <Navbar />
 
       {/* Hero Section */}
@@ -164,7 +160,7 @@ export default function ProjectsPage() {
             fill
             className="object-cover"
           />
-          <div className="absolute inset-0 bg-background/80 dark:bg-background/90" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0f172a]/90 via-[#0f172a]/80 to-[#0f172a]/70" />
         </div>
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-5xl mx-auto">
@@ -175,8 +171,8 @@ export default function ProjectsPage() {
                 transition={{ duration: 0.8 }}
                 className="text-center lg:text-left"
               >
-                <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 md:mb-6">Our Projects</h1>
-                <p className="text-base md:text-xl text-muted-foreground">
+                <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 md:mb-6 text-white">Our Projects</h1>
+                <p className="text-base md:text-xl text-white/70">
                   Explore our portfolio of successful logistics projects across Sub-Saharan Africa.
                 </p>
               </motion.div>
@@ -219,8 +215,12 @@ export default function ProjectsPage() {
       </section>
 
       {/* Projects Grid */}
-      <section className="py-12 md:py-20">
+      <section className="py-20 md:py-28">
         <div className="container mx-auto px-4">
+          <div className="text-center mb-16">
+            <p className="text-primary text-xs font-semibold tracking-[0.2em] uppercase mb-3">Portfolio</p>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight leading-[1.1]">Successful Projects</h2>
+          </div>
           <motion.div
             className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8"
             variants={container}
@@ -233,7 +233,7 @@ export default function ProjectsPage() {
                 variants={item}
                 whileHover={{ y: -10, transition: { duration: 0.2 } }}
                 whileTap={{ scale: 0.98 }}
-                className="bg-card rounded-xl overflow-hidden border border-border h-full flex flex-col transform transition-all duration-300 hover:shadow-xl"
+                className="bg-card rounded-2xl overflow-hidden border border-border/50 shadow-card hover:shadow-card-hover transition-shadow duration-200 h-full flex flex-col"
               >
                 <div className="relative h-48 sm:h-60 overflow-hidden">
                   <Image
@@ -267,17 +267,8 @@ export default function ProjectsPage() {
                     <Button
                       variant="outline"
                       className="w-full group relative overflow-hidden text-sm"
-                      whileHover={{ scale: 1.02 }}
-                      whileTap={{ scale: 0.98 }}
-                      transition={{ duration: 0.2 }}
                     >
                       <span className="relative z-10">View Project Details</span>
-                      <motion.span
-                        className="absolute inset-0 bg-primary/10"
-                        initial={{ x: "-100%" }}
-                        whileHover={{ x: "0%" }}
-                        transition={{ duration: 0.3 }}
-                      />
                       <ArrowRight className="ml-2 h-3 w-3 md:h-4 md:w-4 group-hover:translate-x-1 transition-transform" />
                     </Button>
                   </Link>
@@ -289,7 +280,7 @@ export default function ProjectsPage() {
       </section>
 
       {/* Call to Action */}
-      <section className="py-12 md:py-20 bg-primary/10">
+      <section className="py-20 md:py-28 bg-[#0f172a]">
         <div className="container mx-auto px-4">
           <motion.div
             className="max-w-3xl mx-auto text-center"
@@ -298,8 +289,9 @@ export default function ProjectsPage() {
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-2xl md:text-3xl font-bold mb-4 md:mb-6">Have a Complex Logistics Project?</h2>
-            <p className="text-base md:text-xl text-muted-foreground mb-6 md:mb-8">
+            <p className="text-primary text-xs font-semibold tracking-[0.2em] uppercase mb-3">Get Started</p>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 md:mb-6 text-white tracking-tight leading-[1.1]">Have a Complex Logistics Project?</h2>
+            <p className="text-base md:text-xl text-white/60 mb-6 md:mb-8">
               Our team of experts is ready to help you plan and execute your logistics project with precision and
               efficiency.
             </p>
@@ -307,28 +299,16 @@ export default function ProjectsPage() {
               <Link href="/contact" className="w-full sm:w-auto">
                 <Button
                   size={isMobile ? "default" : "lg"}
-                  className="bg-primary hover:bg-primary/90 relative overflow-hidden group w-full"
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  transition={{ duration: 0.2 }}
+                  className="bg-primary hover:bg-primary/90 w-full"
                 >
-                  <span className="relative z-10">Contact Our Project Team</span>
-                  <motion.span
-                    className="absolute inset-0 bg-white/20"
-                    initial={{ x: "-100%" }}
-                    whileHover={{ x: "100%" }}
-                    transition={{ duration: 0.5, ease: "easeInOut" }}
-                  />
+                  Contact Our Project Team
                 </Button>
               </Link>
               <Link href="/quote" className="w-full sm:w-auto">
                 <Button
                   size={isMobile ? "default" : "lg"}
                   variant="outline"
-                  className="w-full"
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  transition={{ duration: 0.2 }}
+                  className="w-full border-white/20 text-white hover:bg-white/10"
                 >
                   Request a Project Quote
                 </Button>

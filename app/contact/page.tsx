@@ -1,6 +1,6 @@
 import Navbar from "@/components/navbar"
 import Footer from "@/components/footer"
-import { ThemeToggle } from "@/components/theme-toggle"
+import PageHero from "@/components/page-hero"
 import Image from "next/image"
 import { Phone, Mail, Clock, MapPin, Send, Building, FileText } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -40,40 +40,27 @@ export default function ContactPage() {
 
   return (
     <main className="min-h-screen bg-background">
-      <div className="fixed bottom-4 right-4 z-50">
-        <ThemeToggle />
-      </div>
       <Navbar />
 
-      {/* Hero Section */}
-      <section className="relative pt-32 pb-20">
-        <div className="absolute inset-0 z-0">
-          <Image
-            src="https://images.unsplash.com/photo-1568992687947-868a62a9f521?auto=format&fit=crop&q=80&w=1920"
-            alt="Contact Background"
-            fill
-            className="object-cover"
-          />
-          <div className="absolute inset-0 bg-background/80 dark:bg-background/90" />
-        </div>
-        <div className="container mx-auto px-4 relative z-10">
-          <div className="max-w-3xl mx-auto text-center">
-            <h1 className="text-4xl md:text-5xl font-bold mb-6">Get in Touch</h1>
-            <p className="text-xl text-muted-foreground">
-              Get in touch with our team to discuss your logistics needs or request a quote.
-            </p>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        title="Get in Touch"
+        description="Get in touch with our team to discuss your logistics needs or request a quote."
+        image="https://images.unsplash.com/photo-1568992687947-868a62a9f521?auto=format&fit=crop&q=80&w=1920"
+        imageAlt="Contact Background"
+      />
 
       {/* Contact Information */}
-      <section className="py-20">
+      <section className="py-20 md:py-28">
         <div className="container mx-auto px-4">
+          <div className="text-center mb-12">
+            <p className="text-primary text-xs font-semibold tracking-[0.2em] uppercase mb-3">Contact</p>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight leading-[1.1]">How to Reach Us</h2>
+          </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
             {contactInfo.map((item, index) => (
-              <Card key={index} className="border border-border">
+              <Card key={index} className="border border-border/50 rounded-2xl">
                 <CardContent className="p-6 flex flex-col items-center text-center">
-                  <div className="bg-primary/10 p-4 rounded-full text-primary mb-4">{item.icon}</div>
+                  <div className="bg-primary/10 p-4 rounded-2xl text-primary mb-4">{item.icon}</div>
                   <h3 className="font-semibold text-lg mb-2">{item.title}</h3>
                   {item.title === "Phone" ? (
                     <div className="flex flex-col items-center gap-1 text-center">
@@ -106,7 +93,8 @@ export default function ContactPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
             {/* Contact Form */}
             <div>
-              <h2 className="text-2xl font-bold mb-6">Send Us a Message</h2>
+              <p className="text-primary text-xs font-semibold tracking-[0.2em] uppercase mb-3">Message Us</p>
+              <h2 className="text-3xl sm:text-4xl font-bold mb-6 tracking-tight leading-[1.1]">Send Us a Message</h2>
               <form className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="space-y-2">
@@ -166,8 +154,9 @@ export default function ContactPage() {
 
             {/* Map and Office Info */}
             <div>
-              <h2 className="text-2xl font-bold mb-6">Our Location</h2>
-              <div className="bg-card rounded-xl overflow-hidden border border-border mb-8">
+              <p className="text-primary text-xs font-semibold tracking-[0.2em] uppercase mb-3">Find Us</p>
+              <h2 className="text-3xl sm:text-4xl font-bold mb-6 tracking-tight leading-[1.1]">Our Location</h2>
+              <div className="bg-card rounded-2xl overflow-hidden border border-border/50 mb-8">
                 <div className="aspect-video relative">
                   <Image
                     src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&q=80&w=1920"
@@ -183,7 +172,7 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              <div className="bg-card rounded-xl border border-border p-6 mb-8">
+              <div className="bg-card rounded-2xl border border-border/50 p-6 mb-8">
                 <h3 className="text-xl font-semibold mb-4">Request a Quote</h3>
                 <p className="text-muted-foreground mb-6">
                   Need a detailed quote for your logistics requirements? Fill out our comprehensive quote request form.
@@ -193,7 +182,7 @@ export default function ContactPage() {
                 </Button>
               </div>
 
-              <div className="bg-primary/10 rounded-xl p-6">
+              <div className="bg-primary/10 rounded-2xl p-6">
                 <h3 className="text-xl font-semibold mb-4">Emergency Contact</h3>
                 <p className="text-muted-foreground mb-4">
                   For urgent logistics matters requiring immediate attention, please contact our 24/7 emergency response
@@ -228,9 +217,12 @@ export default function ContactPage() {
       </section>
 
       {/* Offices Section */}
-      <section className="py-20 bg-muted/30">
+      <section className="py-20 md:py-28 bg-[#0f172a]">
         <div className="container mx-auto px-4">
-          <h2 className="text-3xl font-bold mb-12 text-center">Our Regional Offices</h2>
+          <div className="text-center mb-12">
+            <p className="text-primary text-xs font-semibold tracking-[0.2em] uppercase mb-3">Offices</p>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 tracking-tight leading-[1.1] text-white">Our Regional Offices</h2>
+          </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {[
               {
@@ -252,7 +244,7 @@ export default function ContactPage() {
                 image: "https://images.unsplash.com/photo-1489392191049-fc10c97e64b6?auto=format&fit=crop&q=80&w=1288",
               },
             ].map((office, index) => (
-              <div key={index} className="bg-card rounded-xl overflow-hidden border border-border h-full">
+              <div key={index} className="bg-white/5 backdrop-blur-sm rounded-2xl overflow-hidden border border-white/10 h-full">
                 <div className="relative h-48">
                   <Image src={office.image || "/placeholder.svg"} alt={office.city} fill className="object-cover" />
                   <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent" />
@@ -264,7 +256,7 @@ export default function ContactPage() {
                 <div className="p-6">
                   <div className="flex items-start mb-4">
                     <MapPin className="h-5 w-5 mr-3 text-primary flex-shrink-0 mt-0.5" />
-                    <p className="text-muted-foreground break-words leading-relaxed">{office.address}</p>
+                    <p className="text-white/60 break-words leading-relaxed">{office.address}</p>
                   </div>
                   <div className="flex items-start mb-4">
                     <Phone className="h-5 w-5 mr-3 text-primary" />
@@ -273,7 +265,7 @@ export default function ContactPage() {
                         href={whatsappLink}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-muted-foreground hover:text-primary transition-colors"
+                        className="text-white/60 hover:text-primary transition-colors"
                       >
                         +260 976789125
                       </a>
@@ -281,7 +273,7 @@ export default function ContactPage() {
                         href={whatsappLinkAlt}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-muted-foreground hover:text-primary transition-colors"
+                        className="text-white/60 hover:text-primary transition-colors"
                       >
                         +255 740688688
                       </a>
@@ -289,7 +281,7 @@ export default function ContactPage() {
                   </div>
                   <div className="flex items-center">
                     <Mail className="h-5 w-5 mr-3 text-primary" />
-                    <p className="text-muted-foreground">info@dtlinternational.co.za</p>
+                    <p className="text-white/60">info@dtlinternational.co.za</p>
                   </div>
                 </div>
               </div>

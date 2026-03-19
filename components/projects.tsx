@@ -13,7 +13,6 @@ export default function Projects() {
     threshold: 0.1,
   })
 
-  // Featured projects to display on the homepage
   const featuredProjects = [
     {
       id: "mining-equipment",
@@ -48,69 +47,101 @@ export default function Projects() {
   ]
 
   return (
-    <section id="projects" className="py-20 bg-muted/30" ref={ref}>
+    <section id="projects" className="py-20 md:py-28 bg-white" ref={ref}>
       <div className="container mx-auto px-4">
+        {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          className="mb-10 md:mb-14"
         >
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">Featured Projects</h2>
-          <div className="w-20 h-1 bg-primary mx-auto mb-6"></div>
-          <p className="text-muted-foreground max-w-3xl mx-auto">
-            Explore some of our successful logistics projects across Sub-Saharan Africa.
-          </p>
+          <p className="text-primary text-xs font-semibold tracking-[0.2em] uppercase mb-3">Our Work</p>
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight leading-[1.1] max-w-xl">
+              Featured Projects
+            </h2>
+            <Link href="/projects">
+              <Button variant="outline" className="text-sm font-semibold px-6">
+                View All Projects <ArrowRight className="ml-2 h-4 w-4" />
+              </Button>
+            </Link>
+          </div>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {featuredProjects.map((project, index) => (
-            <motion.div
-              key={project.id}
-              initial={{ opacity: 0, y: 30 }}
-              animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="bg-card rounded-xl overflow-hidden border border-border h-full flex flex-col"
-            >
-              <div className="relative h-60">
-                <Image src={project.image || "/placeholder.svg"} alt={project.title} fill className="object-cover" />
-                <div className="absolute top-4 right-4 bg-primary text-white px-3 py-1 rounded-full text-sm font-medium">
-                  {project.category}
+        {/* Layout: Featured large card + side list */}
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
+          {/* Large featured card */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+            transition={{ duration: 0.5 }}
+            className="lg:col-span-3"
+          >
+            <Link href={`/projects/${featuredProjects[0].id}`}>
+              <div className="group relative h-[320px] md:h-[440px] rounded-2xl overflow-hidden cursor-pointer">
+                <Image
+                  src={featuredProjects[0].image}
+                  alt={featuredProjects[0].title}
+                  fill
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+                <div className="absolute top-4 right-4 bg-white/20 backdrop-blur-sm rounded-full p-2.5 opacity-0 group-hover:opacity-100 transition-opacity">
+                  <ArrowRight className="h-4 w-4 text-white" />
+                </div>
+                <div className="absolute bottom-0 left-0 right-0 p-6 md:p-8">
+                  <span className="inline-block bg-primary text-primary-foreground text-xs font-semibold tracking-wide uppercase px-4 py-2 rounded-full mb-3">
+                    {featuredProjects[0].category}
+                  </span>
+                  <h3 className="text-white text-2xl md:text-3xl font-bold mb-2">{featuredProjects[0].title}</h3>
+                  <p className="text-white/70 text-sm max-w-lg line-clamp-2">{featuredProjects[0].description}</p>
                 </div>
               </div>
-              <div className="p-6 flex-grow">
-                <h3 className="text-xl font-semibold mb-3">{project.title}</h3>
-                <div className="flex items-center text-muted-foreground mb-4 text-sm">
-                  <Calendar className="h-4 w-4 mr-2" />
-                  <span className="mr-4">{project.date}</span>
-                  <MapPin className="h-4 w-4 mr-2" />
-                  <span>{project.location}</span>
-                </div>
-                <p className="text-muted-foreground mb-6 line-clamp-3">{project.description}</p>
-              </div>
-              <div className="p-6 pt-0 mt-auto">
+            </Link>
+          </motion.div>
+
+          {/* Side list of projects */}
+          <div className="lg:col-span-2 flex flex-col gap-4">
+            {featuredProjects.slice(1).map((project, index) => (
+              <motion.div
+                key={project.id}
+                initial={{ opacity: 0, x: 20 }}
+                animate={inView ? { opacity: 1, x: 0 } : { opacity: 0, x: 20 }}
+                transition={{ duration: 0.5, delay: 0.15 * (index + 1) }}
+                className="flex-1"
+              >
                 <Link href={`/projects/${project.id}`}>
-                  <Button variant="outline" className="w-full">
-                    View Project Details <ArrowRight className="ml-2 h-4 w-4" />
-                  </Button>
+                  <div className="group relative h-full min-h-[200px] rounded-2xl overflow-hidden cursor-pointer">
+                    <Image
+                      src={project.image}
+                      alt={project.title}
+                      fill
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
+                    <div className="absolute bottom-0 left-0 right-0 p-5">
+                      <span className="inline-block bg-primary text-primary-foreground text-[10px] font-semibold tracking-wide uppercase px-3 py-1.5 rounded-full mb-2">
+                        {project.category}
+                      </span>
+                      <h3 className="text-white text-lg font-bold mb-1">{project.title}</h3>
+                      <div className="flex items-center gap-3 text-white/60 text-xs">
+                        <span className="flex items-center gap-1">
+                          <Calendar className="h-3 w-3" />
+                          {project.date}
+                        </span>
+                        <span className="flex items-center gap-1">
+                          <MapPin className="h-3 w-3" />
+                          {project.location}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
                 </Link>
-              </div>
-            </motion.div>
-          ))}
+              </motion.div>
+            ))}
+          </div>
         </div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          className="text-center mt-12"
-        >
-          <Link href="/projects">
-            <Button size="lg" className="bg-primary hover:bg-primary/90">
-              View All Projects <ArrowRight className="ml-2 h-4 w-4" />
-            </Button>
-          </Link>
-        </motion.div>
       </div>
     </section>
   )
