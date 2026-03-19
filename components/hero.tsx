@@ -57,7 +57,7 @@ export default function Hero() {
   ]
 
   return (
-    <section className="relative min-h-[100svh] flex flex-col justify-end overflow-hidden" ref={containerRef}>
+    <section className="relative min-h-[100svh] flex flex-col justify-end overflow-hidden bg-[#0f172a]" ref={containerRef}>
       {/* Background */}
       <motion.div className="absolute inset-0 z-0" style={{ y }}>
         <Image
@@ -145,10 +145,10 @@ export default function Hero() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.65 }}
-            className="hidden lg:grid grid-cols-1 gap-4"
+            className="hidden lg:grid grid-cols-2 gap-4 self-center"
           >
             {serviceCards.map((card, index) => (
-              <Link href={card.href} key={index}>
+              <Link href={card.href} key={index} className={index === 2 ? "col-span-2" : ""}>
                 <div className="group relative h-[168px] rounded-2xl overflow-hidden cursor-pointer border border-white/20 shadow-2xl">
                   <Image
                     src={card.image}
