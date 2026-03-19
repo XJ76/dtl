@@ -155,7 +155,7 @@ export default function ProjectsPage() {
       <section className="relative pt-24 md:pt-32 pb-12 md:pb-20">
         <div className="absolute inset-0 z-0">
           <Image
-            src="https://images.unsplash.com/photo-1530777780045-c4fb9a9add8b?auto=format&fit=crop&q=80&w=1920"
+            src="https://images.unsplash.com/photo-1606964212858-c215029db704?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
             alt="Project Cargo"
             fill
             className="object-cover"
