@@ -25,9 +25,13 @@ export default function QuotePage() {
       />
 
       {/* Quote Form Section */}
-      <section className="py-16 md:py-24">
+      <section className="py-20 md:py-28">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
+            <div className="text-center mb-12">
+              <p className="text-primary text-xs font-semibold tracking-[0.2em] uppercase mb-3">Get a Quote</p>
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight leading-[1.1]">Select Your Service</h2>
+            </div>
             <Tabs defaultValue="transport" className="w-full">
               <TabsList className="grid grid-cols-2 md:grid-cols-4 mb-8">
                 <TabsTrigger value="transport" className="flex flex-col py-3">

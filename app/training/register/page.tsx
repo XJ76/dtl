@@ -140,27 +140,27 @@ export default function TrainingRegistrationPage() {
       <Navbar />
 
       {/* Hero Section */}
-      <section className="relative pt-28 md:pt-36 pb-16 md:pb-20 overflow-hidden">
+      <section className="relative pt-28 md:pt-36 pb-16 md:pb-24 overflow-hidden">
         <div className="absolute inset-0 z-0">
           <Image src="/images/logistics-team.jpg" alt="Training Registration" fill className="object-cover" priority />
-          <div className="absolute inset-0 bg-gradient-to-r from-primary/80 to-primary/60" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0f172a]/90 via-[#0f172a]/80 to-[#0f172a]/70" />
         </div>
 
         <div className="container mx-auto px-4 relative z-10 text-center text-white">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 tracking-tight">Training Registration</h1>
-          <p className="text-xl mb-6 max-w-2xl mx-auto">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 tracking-tight leading-[1.1]">Training Registration</h1>
+          <p className="text-xl mb-6 max-w-2xl mx-auto text-white/70">
             Register for our professional training programs and advance your career
           </p>
         </div>
       </section>
 
-      <div className="container mx-auto px-4 py-16">
+      <div className="container mx-auto px-4 py-20 md:py-28">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Registration Form */}
           <div className="lg:col-span-2">
             <form onSubmit={handleSubmit} className="space-y-8">
               {/* Program Selection */}
-              <Card>
+              <Card className="rounded-2xl border-border/50">
                 <CardHeader>
                   <CardTitle className="flex items-center">
                     <Calendar className="mr-2 h-5 w-5 text-primary" />
@@ -206,7 +206,7 @@ export default function TrainingRegistrationPage() {
               </Card>
 
               {/* Personal Information */}
-              <Card>
+              <Card className="rounded-2xl border-border/50">
                 <CardHeader>
                   <CardTitle className="flex items-center">
                     <User className="mr-2 h-5 w-5 text-primary" />
@@ -261,7 +261,7 @@ export default function TrainingRegistrationPage() {
               </Card>
 
               {/* Professional Information */}
-              <Card>
+              <Card className="rounded-2xl border-border/50">
                 <CardHeader>
                   <CardTitle className="flex items-center">
                     <Building className="mr-2 h-5 w-5 text-primary" />
@@ -309,7 +309,7 @@ export default function TrainingRegistrationPage() {
               </Card>
 
               {/* Address Information */}
-              <Card>
+              <Card className="rounded-2xl border-border/50">
                 <CardHeader>
                   <CardTitle className="flex items-center">
                     <MapPin className="mr-2 h-5 w-5 text-primary" />
@@ -348,7 +348,7 @@ export default function TrainingRegistrationPage() {
               </Card>
 
               {/* Special Requirements */}
-              <Card>
+              <Card className="rounded-2xl border-border/50">
                 <CardHeader>
                   <CardTitle className="flex items-center">
                     <FileText className="mr-2 h-5 w-5 text-primary" />
@@ -379,7 +379,7 @@ export default function TrainingRegistrationPage() {
               </Card>
 
               {/* Payment Method */}
-              <Card>
+              <Card className="rounded-2xl border-border/50">
                 <CardHeader>
                   <CardTitle className="flex items-center">
                     <CreditCard className="mr-2 h-5 w-5 text-primary" />
@@ -408,7 +408,7 @@ export default function TrainingRegistrationPage() {
               </Card>
 
               {/* Terms and Conditions */}
-              <Card>
+              <Card className="rounded-2xl border-border/50">
                 <CardContent className="pt-6 space-y-4">
                   <div className="flex items-start space-x-2">
                     <Checkbox
@@ -453,7 +453,7 @@ export default function TrainingRegistrationPage() {
           <div className="space-y-6">
             {/* Registration Summary */}
             {selectedProgramData && (
-              <Card>
+              <Card className="rounded-2xl border-border/50">
                 <CardHeader>
                   <CardTitle>Registration Summary</CardTitle>
                 </CardHeader>
@@ -477,12 +477,12 @@ export default function TrainingRegistrationPage() {
                     <span className="text-2xl font-bold text-primary">${selectedProgramData.price}</span>
                   </div>
 
-                  <div className="bg-blue-50 p-4 rounded-lg">
+                  <div className="bg-primary/10 p-4 rounded-2xl">
                     <div className="flex items-start">
-                      <AlertCircle className="h-5 w-5 text-blue-500 mr-2 flex-shrink-0 mt-0.5" />
+                      <AlertCircle className="h-5 w-5 text-primary mr-2 flex-shrink-0 mt-0.5" />
                       <div className="text-sm">
-                        <p className="font-medium text-blue-900">Early Bird Discount Available</p>
-                        <p className="text-blue-700">Register 30 days in advance and save 15%</p>
+                        <p className="font-medium text-foreground">Early Bird Discount Available</p>
+                        <p className="text-muted-foreground">Register 30 days in advance and save 15%</p>
                       </div>
                     </div>
                   </div>
@@ -491,7 +491,7 @@ export default function TrainingRegistrationPage() {
             )}
 
             {/* Contact Information */}
-            <Card>
+            <Card className="rounded-2xl border-border/50">
               <CardHeader>
                 <CardTitle>Need Assistance?</CardTitle>
               </CardHeader>
@@ -530,7 +530,7 @@ export default function TrainingRegistrationPage() {
             </Card>
 
             {/* What's Included */}
-            <Card>
+            <Card className="rounded-2xl border-border/50">
               <CardHeader>
                 <CardTitle>What's Included</CardTitle>
               </CardHeader>

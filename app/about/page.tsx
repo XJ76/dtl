@@ -83,14 +83,14 @@ export default function AboutPage() {
       />
 
       {/* Corporate Profile */}
-      <section className="py-16 md:py-24">
+      <section className="py-20 md:py-28">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
 
             {/* Left: Corporate Profile Text */}
             <div>
-              <p className="text-xs font-semibold tracking-widest text-primary uppercase mb-3">Corporate Profile</p>
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 tracking-tight leading-tight">
+              <p className="text-primary text-xs font-semibold tracking-[0.2em] uppercase mb-3">Corporate Profile</p>
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 tracking-tight leading-[1.1]">
                 Who We Are
               </h2>
               <div className="w-14 h-1 bg-primary mb-8 rounded-full" />
@@ -125,7 +125,7 @@ export default function AboutPage() {
                 {stats.map((stat, index) => (
                   <div
                     key={index}
-                    className="bg-card border border-border rounded-xl p-4 text-center shadow-card hover:shadow-card-hover transition-shadow duration-200"
+                    className="bg-card border border-border/50 rounded-2xl p-4 text-center shadow-card hover:shadow-card-hover transition-shadow duration-200"
                   >
                     <div className="text-primary mb-2 flex justify-center">{stat.icon}</div>
                     <div className="text-2xl font-bold mb-0.5 tracking-tight">{stat.value}</div>
@@ -135,7 +135,7 @@ export default function AboutPage() {
               </div>
 
               {/* Our Strengths */}
-              <div className="mt-10 bg-muted/40 rounded-xl p-6 border border-border">
+              <div className="mt-10 bg-muted/40 rounded-2xl p-6 border border-border/50">
                 <h3 className="text-base font-semibold mb-4 tracking-tight">Our Strengths</h3>
                 <ul className="space-y-3">
                   {strengths.map((item, i) => (
@@ -188,14 +188,14 @@ export default function AboutPage() {
       </section>
 
       {/* CEO Note */}
-      <section className="py-16 md:py-24 bg-muted/30">
+      <section className="py-20 md:py-28 bg-muted/30">
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto">
 
             {/* Section Header */}
             <div className="text-center mb-12">
-              <p className="text-xs font-semibold tracking-widest text-primary uppercase mb-3">Leadership</p>
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight leading-tight">
+              <p className="text-primary text-xs font-semibold tracking-[0.2em] uppercase mb-3">Leadership</p>
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight leading-[1.1]">
                 A Note from Our CEO
               </h2>
               <div className="w-14 h-1 bg-primary mx-auto mt-5 rounded-full" />
@@ -272,10 +272,11 @@ export default function AboutPage() {
       </section>
 
       {/* Our Values */}
-      <section className="py-16 md:py-24">
+      <section className="py-20 md:py-28">
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto text-center mb-16">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 tracking-tight">Our Core Values</h2>
+            <p className="text-primary text-xs font-semibold tracking-[0.2em] uppercase mb-3">Our Values</p>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 tracking-tight leading-[1.1]">Our Core Values</h2>
             <div className="w-14 h-1 bg-primary mx-auto mb-6 rounded-full" />
             <p className="text-muted-foreground leading-relaxed">
               These principles guide our actions and decisions as we strive to be the leading logistics provider in
@@ -287,7 +288,7 @@ export default function AboutPage() {
             {values.map((value, index) => (
               <div
                 key={index}
-                className="bg-card p-8 rounded-xl border border-border text-center shadow-card hover:shadow-card-hover transition-shadow duration-200"
+                className="bg-card p-8 rounded-2xl border border-border/50 text-center shadow-card hover:shadow-card-hover transition-shadow duration-200"
               >
                 <div className="text-primary mb-4 flex justify-center">{value.icon}</div>
                 <h3 className="text-lg font-semibold mb-3 tracking-tight">{value.title}</h3>
@@ -299,10 +300,11 @@ export default function AboutPage() {
       </section>
 
       {/* Company History */}
-      <section className="py-16 md:py-24 bg-muted/30">
+      <section className="py-20 md:py-28 bg-muted/30">
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto text-center mb-16">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 tracking-tight">Our Journey</h2>
+            <p className="text-primary text-xs font-semibold tracking-[0.2em] uppercase mb-3">Milestones</p>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 tracking-tight leading-[1.1]">Our Journey</h2>
             <div className="w-14 h-1 bg-primary mx-auto mb-6 rounded-full" />
             <p className="text-muted-foreground leading-relaxed">
               From our humble beginnings to becoming a leading logistics provider, our journey has been defined by
@@ -324,7 +326,7 @@ export default function AboutPage() {
                       <div
                         className={`${
                           index % 2 === 0 ? "text-left" : "text-right"
-                        } bg-card p-6 rounded-xl border border-border shadow-card`}
+                        } bg-card p-6 rounded-2xl border border-border/50 shadow-card`}
                       >
                         <h3 className="text-base font-semibold mb-2 tracking-tight">{milestone.title}</h3>
                         <p className="text-sm text-muted-foreground leading-relaxed">{milestone.description}</p>
