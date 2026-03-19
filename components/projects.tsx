@@ -1,5 +1,6 @@
 "use client"
 
+import { useState, useEffect } from "react"
 import { motion } from "framer-motion"
 import { useInView } from "react-intersection-observer"
 import Image from "next/image"
@@ -12,6 +13,12 @@ export default function Projects() {
     triggerOnce: true,
     threshold: 0.1,
   })
+
+  const [mounted, setMounted] = useState(false)
+
+  useEffect(() => {
+    setMounted(true)
+  }, [])
 
   const featuredProjects = [
     {
@@ -48,6 +55,7 @@ export default function Projects() {
 
   return (
     <section id="projects" className="py-20 md:py-28 bg-white" ref={ref}>
+      {mounted && (
       <div className="container mx-auto px-4">
         {/* Section Header */}
         <motion.div
@@ -143,6 +151,7 @@ export default function Projects() {
           </div>
         </div>
       </div>
+      )}
     </section>
   )
 }

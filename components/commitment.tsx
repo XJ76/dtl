@@ -1,5 +1,6 @@
 "use client"
 
+import { useState, useEffect } from "react"
 import { motion } from "framer-motion"
 import { useInView } from "react-intersection-observer"
 import { Shield, Clock, Award, Users, ArrowRight } from "lucide-react"
@@ -12,6 +13,12 @@ export default function Commitment() {
     triggerOnce: true,
     threshold: 0.1,
   })
+
+  const [mounted, setMounted] = useState(false)
+
+  useEffect(() => {
+    setMounted(true)
+  }, [])
 
   const commitments = [
     {
@@ -39,6 +46,8 @@ export default function Commitment() {
 
   return (
     <section className="relative" ref={ref}>
+      {mounted && (
+      <>
       {/* Top: CTA Banner with dark background */}
       <div className="relative py-20 md:py-28 overflow-hidden">
         <div className="absolute inset-0 z-0">
@@ -117,6 +126,8 @@ export default function Commitment() {
           </div>
         </div>
       </div>
+      </>
+      )}
     </section>
   )
 }

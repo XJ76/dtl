@@ -1,6 +1,6 @@
 "use client"
 
-import { useRef } from "react"
+import { useRef, useState, useEffect } from "react"
 import { motion, useScroll, useTransform } from "framer-motion"
 import { Button } from "@/components/ui/button"
 import { ArrowRight, Truck, Ship, Warehouse } from "lucide-react"
@@ -9,6 +9,12 @@ import Link from "next/link"
 
 export default function Hero() {
   const containerRef = useRef<HTMLDivElement>(null)
+  const [mounted, setMounted] = useState(false)
+
+  useEffect(() => {
+    setMounted(true)
+  }, [])
+
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start start", "end start"],
@@ -71,6 +77,7 @@ export default function Hero() {
       </motion.div>
 
       {/* Content */}
+      {mounted && (
       <motion.div className="relative z-10 container mx-auto px-4 pb-8 pt-32 md:pt-40" style={{ opacity }}>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-end">
           <div className="max-w-3xl">
@@ -171,8 +178,10 @@ export default function Hero() {
           </motion.div>
         </div>
       </motion.div>
+      )}
 
       {/* Service Cards Row */}
+      {mounted && (
       <div className="relative z-10 container mx-auto px-4 pb-10 md:pb-14 lg:hidden">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -198,6 +207,7 @@ export default function Hero() {
           ))}
         </motion.div>
       </div>
+      )}
     </section>
   )
 }
