@@ -14,6 +14,7 @@ export default function ContactPage() {
   const whatsappMessage = "Hello DTL International, I would like assistance with your logistics services."
   const whatsappLink = `https://wa.me/260976789125?text=${encodeURIComponent(whatsappMessage)}`
   const whatsappLinkAlt = `https://wa.me/255740688688?text=${encodeURIComponent(whatsappMessage)}`
+  
 
   const contactInfo = [
     {
