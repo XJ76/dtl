@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Label } from "@/components/ui/label"
+import { postForm, FormsApiError } from "@/lib/forms-api"
 
 export default function Contact() {
   const whatsappMessage = "Hello DTL International, I would like assistance with your logistics services."
@@ -33,17 +34,29 @@ export default function Contact() {
     subject: "",
     message: "",
   })
+  const [sending, setSending] = useState(false)
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target
     setFormData((prev) => ({ ...prev, [name]: value }))
   }
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    console.log("Form submitted:", formData)
-    setFormData({ name: "", email: "", subject: "", message: "" })
-    alert("Thank you for your message. We'll get back to you soon!")
+    setSending(true)
+    try {
+      await postForm("/forms/contact-quick", formData)
+      setFormData({ name: "", email: "", subject: "", message: "" })
+      alert("Thank you for your message. We'll get back to you soon!")
+    } catch (err) {
+      const msg =
+        err instanceof FormsApiError
+          ? err.message
+          : "Something went wrong. Please try again or email us directly."
+      alert(msg)
+    } finally {
+      setSending(false)
+    }
   }
 
   const contactInfo = [
@@ -208,8 +221,8 @@ export default function Contact() {
                   className="rounded-xl bg-white border-border/50 resize-none"
                 />
               </div>
-              <Button type="submit" size="lg" className="w-full text-sm font-semibold">
-                Send Message <Send className="ml-2 h-4 w-4" />
+              <Button type="submit" size="lg" className="w-full text-sm font-semibold" disabled={sending}>
+                {sending ? "Sending..." : <>Send Message <Send className="ml-2 h-4 w-4" /></>}
               </Button>
             </form>
           </motion.div>

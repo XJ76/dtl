@@ -1,7 +1,9 @@
+"use client"
+
+import { useState, type FormEvent } from "react"
 import Navbar from "@/components/navbar"
 import Footer from "@/components/footer"
 import PageHero from "@/components/page-hero"
-import Image from "next/image"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
@@ -11,8 +13,67 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Send, TruckIcon, ShipIcon, PackageIcon, WarehouseIcon } from "lucide-react"
+import { postForm, FormsApiError } from "@/lib/forms-api"
 
 export default function QuotePage() {
+  const [quoteSending, setQuoteSending] = useState<string | null>(null)
+
+  const [tCargoType, setTCargoType] = useState("")
+  const [tTransportType, setTTransportType] = useState("")
+  const [tExtras, setTExtras] = useState({
+    tracking: false,
+    insurance: false,
+    customs: false,
+    loading: false,
+  })
+
+  const [fFreightType, setFFreightType] = useState("")
+  const [fIncoterm, setFIncoterm] = useState("")
+  const [fExtras, setFExtras] = useState({
+    insurance: false,
+    customs: false,
+    packing: false,
+    warehousing: false,
+  })
+
+  const [pExtras, setPExtras] = useState({
+    routeSurvey: false,
+    engineering: false,
+    permits: false,
+    installation: false,
+  })
+
+  const [wType, setWType] = useState("")
+  const [wDuration, setWDuration] = useState("")
+  const [wExtras, setWExtras] = useState({
+    inventory: false,
+    picking: false,
+    distribution: false,
+    valueAdded: false,
+    customsBonded: false,
+  })
+
+  async function handleQuoteSubmit(
+    kind: "transport" | "freight" | "project" | "warehousing",
+    e: FormEvent<HTMLFormElement>
+  ) {
+    e.preventDefault()
+    setQuoteSending(kind)
+    try {
+      const data = Object.fromEntries(new FormData(e.currentTarget).entries())
+      await postForm("/forms/quote", { kind, data })
+      alert("Thank you. We have received your quote request and will respond soon.")
+    } catch (err) {
+      alert(
+        err instanceof FormsApiError
+          ? err.message
+          : "Could not submit your request. Please try again or email info@dtlinternational.co.za."
+      )
+    } finally {
+      setQuoteSending(null)
+    }
+  }
+
   return (
     <main className="min-h-screen bg-background">
       <Navbar />
@@ -62,27 +123,39 @@ export default function QuotePage() {
                     </CardDescription>
                   </CardHeader>
                   <CardContent>
-                    <form className="space-y-6">
+                    <form className="space-y-6" onSubmit={(e) => handleQuoteSubmit("transport", e)}>
+                      <input type="hidden" name="cargoType" value={tCargoType} />
+                      <input type="hidden" name="transportMode" value={tTransportType} />
+                      <input type="hidden" name="extra_realTimeTracking" value={tExtras.tracking ? "yes" : "no"} />
+                      <input type="hidden" name="extra_cargoInsurance" value={tExtras.insurance ? "yes" : "no"} />
+                      <input type="hidden" name="extra_customsClearance" value={tExtras.customs ? "yes" : "no"} />
+                      <input type="hidden" name="extra_loadingUnloading" value={tExtras.loading ? "yes" : "no"} />
                       <div className="space-y-4">
                         <h3 className="text-lg font-semibold">Contact Information</h3>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                           <div className="space-y-2">
-                            <Label htmlFor="name">Full Name</Label>
-                            <Input id="name" placeholder="John Doe" required />
+                            <Label htmlFor="transport-name">Full Name</Label>
+                            <Input id="transport-name" name="fullName" placeholder="John Doe" required />
                           </div>
                           <div className="space-y-2">
-                            <Label htmlFor="company">Company Name</Label>
-                            <Input id="company" placeholder="Your Company Ltd" required />
+                            <Label htmlFor="transport-company">Company Name</Label>
+                            <Input id="transport-company" name="company" placeholder="Your Company Ltd" required />
                           </div>
                         </div>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                           <div className="space-y-2">
-                            <Label htmlFor="email">Email</Label>
-                            <Input id="email" type="email" placeholder="john@example.com" required />
+                            <Label htmlFor="transport-email">Email</Label>
+                            <Input
+                              id="transport-email"
+                              name="email"
+                              type="email"
+                              placeholder="john@example.com"
+                              required
+                            />
                           </div>
                           <div className="space-y-2">
-                            <Label htmlFor="phone">Phone</Label>
-                            <Input id="phone" placeholder="+1 (555) 000-0000" required />
+                            <Label htmlFor="transport-phone">Phone</Label>
+                            <Input id="transport-phone" name="phone" placeholder="+1 (555) 000-0000" required />
                           </div>
                         </div>
                       </div>
@@ -91,18 +164,18 @@ export default function QuotePage() {
                         <h3 className="text-lg font-semibold">Transport Details</h3>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                           <div className="space-y-2">
-                            <Label htmlFor="origin">Origin</Label>
-                            <Input id="origin" placeholder="City, Country" required />
+                            <Label htmlFor="transport-origin">Origin</Label>
+                            <Input id="transport-origin" name="origin" placeholder="City, Country" required />
                           </div>
                           <div className="space-y-2">
-                            <Label htmlFor="destination">Destination</Label>
-                            <Input id="destination" placeholder="City, Country" required />
+                            <Label htmlFor="transport-destination">Destination</Label>
+                            <Input id="transport-destination" name="destination" placeholder="City, Country" required />
                           </div>
                         </div>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                           <div className="space-y-2">
                             <Label htmlFor="cargo-type">Cargo Type</Label>
-                            <Select>
+                            <Select value={tCargoType} onValueChange={setTCargoType}>
                               <SelectTrigger id="cargo-type">
                                 <SelectValue placeholder="Select cargo type" />
                               </SelectTrigger>
@@ -116,9 +189,9 @@ export default function QuotePage() {
                             </Select>
                           </div>
                           <div className="space-y-2">
-                            <Label htmlFor="transport-type">Transport Type</Label>
-                            <Select>
-                              <SelectTrigger id="transport-type">
+                            <Label htmlFor="transport-transport-type">Transport Type</Label>
+                            <Select value={tTransportType} onValueChange={setTTransportType}>
+                              <SelectTrigger id="transport-transport-type">
                                 <SelectValue placeholder="Select transport type" />
                               </SelectTrigger>
                               <SelectContent>
@@ -132,22 +205,23 @@ export default function QuotePage() {
                         </div>
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                           <div className="space-y-2">
-                            <Label htmlFor="weight">Weight (kg)</Label>
-                            <Input id="weight" type="number" placeholder="0.00" />
+                            <Label htmlFor="transport-weight">Weight (kg)</Label>
+                            <Input id="transport-weight" name="weightKg" type="number" placeholder="0.00" />
                           </div>
                           <div className="space-y-2">
-                            <Label htmlFor="volume">Volume (m³)</Label>
-                            <Input id="volume" type="number" placeholder="0.00" />
+                            <Label htmlFor="transport-volume">Volume (m³)</Label>
+                            <Input id="transport-volume" name="volumeM3" type="number" placeholder="0.00" />
                           </div>
                           <div className="space-y-2">
-                            <Label htmlFor="pieces">Number of Pieces</Label>
-                            <Input id="pieces" type="number" placeholder="0" />
+                            <Label htmlFor="transport-pieces">Number of Pieces</Label>
+                            <Input id="transport-pieces" name="pieceCount" type="number" placeholder="0" />
                           </div>
                         </div>
                         <div className="space-y-2">
-                          <Label htmlFor="special-requirements">Special Requirements</Label>
+                          <Label htmlFor="transport-special">Special Requirements</Label>
                           <Textarea
-                            id="special-requirements"
+                            id="transport-special"
+                            name="specialRequirements"
                             placeholder="Please specify any special requirements or additional information..."
                             rows={3}
                           />
@@ -158,26 +232,46 @@ export default function QuotePage() {
                         <h3 className="text-lg font-semibold">Additional Services</h3>
                         <div className="space-y-3">
                           <div className="flex items-center space-x-2">
-                            <Checkbox id="tracking" />
+                            <Checkbox
+                              id="tracking"
+                              checked={tExtras.tracking}
+                              onCheckedChange={(c) => setTExtras((x) => ({ ...x, tracking: !!c }))}
+                            />
                             <Label htmlFor="tracking">Real-time Tracking</Label>
                           </div>
                           <div className="flex items-center space-x-2">
-                            <Checkbox id="insurance" />
+                            <Checkbox
+                              id="insurance"
+                              checked={tExtras.insurance}
+                              onCheckedChange={(c) => setTExtras((x) => ({ ...x, insurance: !!c }))}
+                            />
                             <Label htmlFor="insurance">Cargo Insurance</Label>
                           </div>
                           <div className="flex items-center space-x-2">
-                            <Checkbox id="customs" />
+                            <Checkbox
+                              id="customs"
+                              checked={tExtras.customs}
+                              onCheckedChange={(c) => setTExtras((x) => ({ ...x, customs: !!c }))}
+                            />
                             <Label htmlFor="customs">Customs Clearance</Label>
                           </div>
                           <div className="flex items-center space-x-2">
-                            <Checkbox id="loading" />
+                            <Checkbox
+                              id="loading"
+                              checked={tExtras.loading}
+                              onCheckedChange={(c) => setTExtras((x) => ({ ...x, loading: !!c }))}
+                            />
                             <Label htmlFor="loading">Loading/Unloading Services</Label>
                           </div>
                         </div>
                       </div>
 
-                      <Button type="submit" className="w-full bg-primary hover:bg-primary/90">
-                        Submit Quote Request <Send className="ml-2 h-4 w-4" />
+                      <Button
+                        type="submit"
+                        className="w-full bg-primary hover:bg-primary/90"
+                        disabled={quoteSending === "transport"}
+                      >
+                        {quoteSending === "transport" ? "Sending..." : <>Submit Quote Request <Send className="ml-2 h-4 w-4" /></>}
                       </Button>
                     </form>
                   </CardContent>
@@ -194,27 +288,33 @@ export default function QuotePage() {
                     </CardDescription>
                   </CardHeader>
                   <CardContent>
-                    <form className="space-y-6">
+                    <form className="space-y-6" onSubmit={(e) => handleQuoteSubmit("freight", e)}>
+                      <input type="hidden" name="freightType" value={fFreightType} />
+                      <input type="hidden" name="incoterm" value={fIncoterm} />
+                      <input type="hidden" name="extra_cargoInsurance" value={fExtras.insurance ? "yes" : "no"} />
+                      <input type="hidden" name="extra_customsClearance" value={fExtras.customs ? "yes" : "no"} />
+                      <input type="hidden" name="extra_packingServices" value={fExtras.packing ? "yes" : "no"} />
+                      <input type="hidden" name="extra_warehousing" value={fExtras.warehousing ? "yes" : "no"} />
                       <div className="space-y-4">
                         <h3 className="text-lg font-semibold">Contact Information</h3>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                           <div className="space-y-2">
                             <Label htmlFor="freight-name">Full Name</Label>
-                            <Input id="freight-name" placeholder="John Doe" required />
+                            <Input id="freight-name" name="fullName" placeholder="John Doe" required />
                           </div>
                           <div className="space-y-2">
                             <Label htmlFor="freight-company">Company Name</Label>
-                            <Input id="freight-company" placeholder="Your Company Ltd" required />
+                            <Input id="freight-company" name="company" placeholder="Your Company Ltd" required />
                           </div>
                         </div>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                           <div className="space-y-2">
                             <Label htmlFor="freight-email">Email</Label>
-                            <Input id="freight-email" type="email" placeholder="john@example.com" required />
+                            <Input id="freight-email" name="email" type="email" placeholder="john@example.com" required />
                           </div>
                           <div className="space-y-2">
                             <Label htmlFor="freight-phone">Phone</Label>
-                            <Input id="freight-phone" placeholder="+1 (555) 000-0000" required />
+                            <Input id="freight-phone" name="phone" placeholder="+1 (555) 000-0000" required />
                           </div>
                         </div>
                       </div>
@@ -224,17 +324,17 @@ export default function QuotePage() {
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                           <div className="space-y-2">
                             <Label htmlFor="freight-origin">Origin</Label>
-                            <Input id="freight-origin" placeholder="City, Country" required />
+                            <Input id="freight-origin" name="origin" placeholder="City, Country" required />
                           </div>
                           <div className="space-y-2">
                             <Label htmlFor="freight-destination">Destination</Label>
-                            <Input id="freight-destination" placeholder="City, Country" required />
+                            <Input id="freight-destination" name="destination" placeholder="City, Country" required />
                           </div>
                         </div>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                           <div className="space-y-2">
                             <Label htmlFor="freight-type">Freight Type</Label>
-                            <Select>
+                            <Select value={fFreightType} onValueChange={setFFreightType}>
                               <SelectTrigger id="freight-type">
                                 <SelectValue placeholder="Select freight type" />
                               </SelectTrigger>
@@ -248,9 +348,9 @@ export default function QuotePage() {
                             </Select>
                           </div>
                           <div className="space-y-2">
-                            <Label htmlFor="incoterm">Incoterm</Label>
-                            <Select>
-                              <SelectTrigger id="incoterm">
+                            <Label htmlFor="freight-incoterm">Incoterm</Label>
+                            <Select value={fIncoterm} onValueChange={setFIncoterm}>
+                              <SelectTrigger id="freight-incoterm">
                                 <SelectValue placeholder="Select incoterm" />
                               </SelectTrigger>
                               <SelectContent>
@@ -266,21 +366,22 @@ export default function QuotePage() {
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                           <div className="space-y-2">
                             <Label htmlFor="freight-weight">Weight (kg)</Label>
-                            <Input id="freight-weight" type="number" placeholder="0.00" />
+                            <Input id="freight-weight" name="weightKg" type="number" placeholder="0.00" />
                           </div>
                           <div className="space-y-2">
                             <Label htmlFor="freight-volume">Volume (m³)</Label>
-                            <Input id="freight-volume" type="number" placeholder="0.00" />
+                            <Input id="freight-volume" name="volumeM3" type="number" placeholder="0.00" />
                           </div>
                           <div className="space-y-2">
                             <Label htmlFor="freight-value">Cargo Value (USD)</Label>
-                            <Input id="freight-value" type="number" placeholder="0.00" />
+                            <Input id="freight-value" name="cargoValueUsd" type="number" placeholder="0.00" />
                           </div>
                         </div>
                         <div className="space-y-2">
                           <Label htmlFor="freight-description">Cargo Description</Label>
                           <Textarea
                             id="freight-description"
+                            name="cargoDescription"
                             placeholder="Please provide a detailed description of your cargo..."
                             rows={3}
                           />
@@ -291,26 +392,46 @@ export default function QuotePage() {
                         <h3 className="text-lg font-semibold">Additional Services</h3>
                         <div className="space-y-3">
                           <div className="flex items-center space-x-2">
-                            <Checkbox id="freight-insurance" />
+                            <Checkbox
+                              id="freight-insurance"
+                              checked={fExtras.insurance}
+                              onCheckedChange={(c) => setFExtras((x) => ({ ...x, insurance: !!c }))}
+                            />
                             <Label htmlFor="freight-insurance">Cargo Insurance</Label>
                           </div>
                           <div className="flex items-center space-x-2">
-                            <Checkbox id="freight-customs" />
+                            <Checkbox
+                              id="freight-customs"
+                              checked={fExtras.customs}
+                              onCheckedChange={(c) => setFExtras((x) => ({ ...x, customs: !!c }))}
+                            />
                             <Label htmlFor="freight-customs">Customs Clearance</Label>
                           </div>
                           <div className="flex items-center space-x-2">
-                            <Checkbox id="freight-packing" />
+                            <Checkbox
+                              id="freight-packing"
+                              checked={fExtras.packing}
+                              onCheckedChange={(c) => setFExtras((x) => ({ ...x, packing: !!c }))}
+                            />
                             <Label htmlFor="freight-packing">Packing Services</Label>
                           </div>
                           <div className="flex items-center space-x-2">
-                            <Checkbox id="freight-warehousing" />
+                            <Checkbox
+                              id="freight-warehousing"
+                              checked={fExtras.warehousing}
+                              onCheckedChange={(c) => setFExtras((x) => ({ ...x, warehousing: !!c }))}
+                            />
                             <Label htmlFor="freight-warehousing">Warehousing</Label>
                           </div>
                         </div>
                       </div>
 
-                      <Button type="submit" className="w-full bg-primary hover:bg-primary/90">
-                        Submit Quote Request <Send className="ml-2 h-4 w-4" />
+                      <Button
+                        type="submit"
+                        className="w-full bg-primary hover:bg-primary/90"
+                        disabled={quoteSending === "freight"}
+                      >
+                        {quoteSending === "freight" ? "Sending..." : <>Submit Quote Request <Send className="ml-2 h-4 w-4" /></>}
                       </Button>
                     </form>
                   </CardContent>
@@ -327,27 +448,31 @@ export default function QuotePage() {
                     </CardDescription>
                   </CardHeader>
                   <CardContent>
-                    <form className="space-y-6">
+                    <form className="space-y-6" onSubmit={(e) => handleQuoteSubmit("project", e)}>
+                      <input type="hidden" name="extra_routeSurvey" value={pExtras.routeSurvey ? "yes" : "no"} />
+                      <input type="hidden" name="extra_engineeringSupport" value={pExtras.engineering ? "yes" : "no"} />
+                      <input type="hidden" name="extra_permitsEscorts" value={pExtras.permits ? "yes" : "no"} />
+                      <input type="hidden" name="extra_installationSupport" value={pExtras.installation ? "yes" : "no"} />
                       <div className="space-y-4">
                         <h3 className="text-lg font-semibold">Contact Information</h3>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                           <div className="space-y-2">
                             <Label htmlFor="project-name">Full Name</Label>
-                            <Input id="project-name" placeholder="John Doe" required />
+                            <Input id="project-name" name="fullName" placeholder="John Doe" required />
                           </div>
                           <div className="space-y-2">
                             <Label htmlFor="project-company">Company Name</Label>
-                            <Input id="project-company" placeholder="Your Company Ltd" required />
+                            <Input id="project-company" name="company" placeholder="Your Company Ltd" required />
                           </div>
                         </div>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                           <div className="space-y-2">
                             <Label htmlFor="project-email">Email</Label>
-                            <Input id="project-email" type="email" placeholder="john@example.com" required />
+                            <Input id="project-email" name="email" type="email" placeholder="john@example.com" required />
                           </div>
                           <div className="space-y-2">
                             <Label htmlFor="project-phone">Phone</Label>
-                            <Input id="project-phone" placeholder="+1 (555) 000-0000" required />
+                            <Input id="project-phone" name="phone" placeholder="+1 (555) 000-0000" required />
                           </div>
                         </div>
                       </div>
@@ -356,32 +481,38 @@ export default function QuotePage() {
                         <h3 className="text-lg font-semibold">Project Details</h3>
                         <div className="space-y-2">
                           <Label htmlFor="project-title">Project Title</Label>
-                          <Input id="project-title" placeholder="e.g., Mining Equipment Transport" required />
+                          <Input
+                            id="project-title"
+                            name="projectTitle"
+                            placeholder="e.g., Mining Equipment Transport"
+                            required
+                          />
                         </div>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                           <div className="space-y-2">
                             <Label htmlFor="project-origin">Origin</Label>
-                            <Input id="project-origin" placeholder="City, Country" required />
+                            <Input id="project-origin" name="origin" placeholder="City, Country" required />
                           </div>
                           <div className="space-y-2">
                             <Label htmlFor="project-destination">Destination</Label>
-                            <Input id="project-destination" placeholder="City, Country" required />
+                            <Input id="project-destination" name="destination" placeholder="City, Country" required />
                           </div>
                         </div>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                           <div className="space-y-2">
                             <Label htmlFor="project-start">Estimated Start Date</Label>
-                            <Input id="project-start" type="date" />
+                            <Input id="project-start" name="estimatedStart" type="date" />
                           </div>
                           <div className="space-y-2">
                             <Label htmlFor="project-completion">Required Completion Date</Label>
-                            <Input id="project-completion" type="date" />
+                            <Input id="project-completion" name="requiredCompletion" type="date" />
                           </div>
                         </div>
                         <div className="space-y-2">
                           <Label htmlFor="project-description">Project Description</Label>
                           <Textarea
                             id="project-description"
+                            name="projectDescription"
                             placeholder="Please provide details about your project cargo requirements..."
                             rows={3}
                           />
@@ -391,31 +522,33 @@ export default function QuotePage() {
                       <div className="space-y-4">
                         <h3 className="text-lg font-semibold">Cargo Specifications</h3>
                         <div className="space-y-2">
-                          <Label htmlFor="cargo-description">Cargo Description</Label>
+                          <Label htmlFor="project-cargo-description">Cargo Description</Label>
                           <Textarea
-                            id="cargo-description"
+                            id="project-cargo-description"
+                            name="cargoDescription"
                             placeholder="Please describe the type of cargo (e.g., industrial equipment, construction machinery)..."
                             rows={2}
                           />
                         </div>
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                           <div className="space-y-2">
-                            <Label htmlFor="cargo-dimensions">Dimensions (L×W×H in m)</Label>
-                            <Input id="cargo-dimensions" placeholder="e.g., 12×3×4" />
+                            <Label htmlFor="project-cargo-dimensions">Dimensions (L×W×H in m)</Label>
+                            <Input id="project-cargo-dimensions" name="cargoDimensions" placeholder="e.g., 12×3×4" />
                           </div>
                           <div className="space-y-2">
-                            <Label htmlFor="cargo-weight">Weight (tons)</Label>
-                            <Input id="cargo-weight" type="number" placeholder="0.00" />
+                            <Label htmlFor="project-cargo-weight">Weight (tons)</Label>
+                            <Input id="project-cargo-weight" name="cargoWeightTons" type="number" placeholder="0.00" />
                           </div>
                           <div className="space-y-2">
-                            <Label htmlFor="cargo-pieces">Number of Pieces</Label>
-                            <Input id="cargo-pieces" type="number" placeholder="0" />
+                            <Label htmlFor="project-cargo-pieces">Number of Pieces</Label>
+                            <Input id="project-cargo-pieces" name="cargoPieceCount" type="number" placeholder="0" />
                           </div>
                         </div>
                         <div className="space-y-2">
                           <Label htmlFor="special-handling">Special Handling Requirements</Label>
                           <Textarea
                             id="special-handling"
+                            name="specialHandling"
                             placeholder="Please specify any special handling requirements..."
                             rows={2}
                           />
@@ -426,26 +559,50 @@ export default function QuotePage() {
                         <h3 className="text-lg font-semibold">Additional Services</h3>
                         <div className="space-y-3">
                           <div className="flex items-center space-x-2">
-                            <Checkbox id="route-survey" />
+                            <Checkbox
+                              id="route-survey"
+                              checked={pExtras.routeSurvey}
+                              onCheckedChange={(c) => setPExtras((x) => ({ ...x, routeSurvey: !!c }))}
+                            />
                             <Label htmlFor="route-survey">Route Survey</Label>
                           </div>
                           <div className="flex items-center space-x-2">
-                            <Checkbox id="engineering" />
+                            <Checkbox
+                              id="engineering"
+                              checked={pExtras.engineering}
+                              onCheckedChange={(c) => setPExtras((x) => ({ ...x, engineering: !!c }))}
+                            />
                             <Label htmlFor="engineering">Engineering Support</Label>
                           </div>
                           <div className="flex items-center space-x-2">
-                            <Checkbox id="permits" />
+                            <Checkbox
+                              id="permits"
+                              checked={pExtras.permits}
+                              onCheckedChange={(c) => setPExtras((x) => ({ ...x, permits: !!c }))}
+                            />
                             <Label htmlFor="permits">Permits & Escorts</Label>
                           </div>
                           <div className="flex items-center space-x-2">
-                            <Checkbox id="installation" />
+                            <Checkbox
+                              id="installation"
+                              checked={pExtras.installation}
+                              onCheckedChange={(c) => setPExtras((x) => ({ ...x, installation: !!c }))}
+                            />
                             <Label htmlFor="installation">Installation Support</Label>
                           </div>
                         </div>
                       </div>
 
-                      <Button type="submit" className="w-full bg-primary hover:bg-primary/90">
-                        Submit Project Quote Request <Send className="ml-2 h-4 w-4" />
+                      <Button
+                        type="submit"
+                        className="w-full bg-primary hover:bg-primary/90"
+                        disabled={quoteSending === "project"}
+                      >
+                        {quoteSending === "project" ? (
+                          "Sending..."
+                        ) : (
+                          <>Submit Project Quote Request <Send className="ml-2 h-4 w-4" /></>
+                        )}
                       </Button>
                     </form>
                   </CardContent>
@@ -462,27 +619,34 @@ export default function QuotePage() {
                     </CardDescription>
                   </CardHeader>
                   <CardContent>
-                    <form className="space-y-6">
+                    <form className="space-y-6" onSubmit={(e) => handleQuoteSubmit("warehousing", e)}>
+                      <input type="hidden" name="warehouseType" value={wType} />
+                      <input type="hidden" name="storageDuration" value={wDuration} />
+                      <input type="hidden" name="extra_inventoryManagement" value={wExtras.inventory ? "yes" : "no"} />
+                      <input type="hidden" name="extra_orderPickingPacking" value={wExtras.picking ? "yes" : "no"} />
+                      <input type="hidden" name="extra_distributionServices" value={wExtras.distribution ? "yes" : "no"} />
+                      <input type="hidden" name="extra_valueAddedServices" value={wExtras.valueAdded ? "yes" : "no"} />
+                      <input type="hidden" name="extra_customsBondedStorage" value={wExtras.customsBonded ? "yes" : "no"} />
                       <div className="space-y-4">
                         <h3 className="text-lg font-semibold">Contact Information</h3>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                           <div className="space-y-2">
                             <Label htmlFor="warehouse-name">Full Name</Label>
-                            <Input id="warehouse-name" placeholder="John Doe" required />
+                            <Input id="warehouse-name" name="fullName" placeholder="John Doe" required />
                           </div>
                           <div className="space-y-2">
                             <Label htmlFor="warehouse-company">Company Name</Label>
-                            <Input id="warehouse-company" placeholder="Your Company Ltd" required />
+                            <Input id="warehouse-company" name="company" placeholder="Your Company Ltd" required />
                           </div>
                         </div>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                           <div className="space-y-2">
                             <Label htmlFor="warehouse-email">Email</Label>
-                            <Input id="warehouse-email" type="email" placeholder="john@example.com" required />
+                            <Input id="warehouse-email" name="email" type="email" placeholder="john@example.com" required />
                           </div>
                           <div className="space-y-2">
                             <Label htmlFor="warehouse-phone">Phone</Label>
-                            <Input id="warehouse-phone" placeholder="+1 (555) 000-0000" required />
+                            <Input id="warehouse-phone" name="phone" placeholder="+1 (555) 000-0000" required />
                           </div>
                         </div>
                       </div>
@@ -492,12 +656,12 @@ export default function QuotePage() {
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                           <div className="space-y-2">
                             <Label htmlFor="warehouse-location">Preferred Location</Label>
-                            <Input id="warehouse-location" placeholder="City, Country" required />
+                            <Input id="warehouse-location" name="preferredLocation" placeholder="City, Country" required />
                           </div>
                           <div className="space-y-2">
-                            <Label htmlFor="warehouse-type">Warehouse Type</Label>
-                            <Select>
-                              <SelectTrigger id="warehouse-type">
+                            <Label htmlFor="warehouse-type-select">Warehouse Type</Label>
+                            <Select value={wType} onValueChange={setWType}>
+                              <SelectTrigger id="warehouse-type-select">
                                 <SelectValue placeholder="Select warehouse type" />
                               </SelectTrigger>
                               <SelectContent>
@@ -513,12 +677,12 @@ export default function QuotePage() {
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                           <div className="space-y-2">
                             <Label htmlFor="space-required">Space Required (m²)</Label>
-                            <Input id="space-required" type="number" placeholder="0" />
+                            <Input id="space-required" name="spaceRequiredM2" type="number" placeholder="0" />
                           </div>
                           <div className="space-y-2">
-                            <Label htmlFor="storage-duration">Storage Duration</Label>
-                            <Select>
-                              <SelectTrigger id="storage-duration">
+                            <Label htmlFor="storage-duration-select">Storage Duration</Label>
+                            <Select value={wDuration} onValueChange={setWDuration}>
+                              <SelectTrigger id="storage-duration-select">
                                 <SelectValue placeholder="Select duration" />
                               </SelectTrigger>
                               <SelectContent>
@@ -529,14 +693,15 @@ export default function QuotePage() {
                             </Select>
                           </div>
                           <div className="space-y-2">
-                            <Label htmlFor="start-date">Start Date</Label>
-                            <Input id="start-date" type="date" />
+                            <Label htmlFor="warehouse-start-date">Start Date</Label>
+                            <Input id="warehouse-start-date" name="startDate" type="date" />
                           </div>
                         </div>
                         <div className="space-y-2">
                           <Label htmlFor="goods-description">Goods Description</Label>
                           <Textarea
                             id="goods-description"
+                            name="goodsDescription"
                             placeholder="Please describe the type of goods to be stored..."
                             rows={3}
                           />
@@ -547,23 +712,43 @@ export default function QuotePage() {
                         <h3 className="text-lg font-semibold">Additional Services</h3>
                         <div className="space-y-3">
                           <div className="flex items-center space-x-2">
-                            <Checkbox id="inventory" />
+                            <Checkbox
+                              id="inventory"
+                              checked={wExtras.inventory}
+                              onCheckedChange={(c) => setWExtras((x) => ({ ...x, inventory: !!c }))}
+                            />
                             <Label htmlFor="inventory">Inventory Management</Label>
                           </div>
                           <div className="flex items-center space-x-2">
-                            <Checkbox id="picking" />
+                            <Checkbox
+                              id="picking"
+                              checked={wExtras.picking}
+                              onCheckedChange={(c) => setWExtras((x) => ({ ...x, picking: !!c }))}
+                            />
                             <Label htmlFor="picking">Order Picking & Packing</Label>
                           </div>
                           <div className="flex items-center space-x-2">
-                            <Checkbox id="distribution" />
+                            <Checkbox
+                              id="distribution"
+                              checked={wExtras.distribution}
+                              onCheckedChange={(c) => setWExtras((x) => ({ ...x, distribution: !!c }))}
+                            />
                             <Label htmlFor="distribution">Distribution Services</Label>
                           </div>
                           <div className="flex items-center space-x-2">
-                            <Checkbox id="value-added" />
+                            <Checkbox
+                              id="value-added"
+                              checked={wExtras.valueAdded}
+                              onCheckedChange={(c) => setWExtras((x) => ({ ...x, valueAdded: !!c }))}
+                            />
                             <Label htmlFor="value-added">Value-Added Services (Labeling, Kitting, etc.)</Label>
                           </div>
                           <div className="flex items-center space-x-2">
-                            <Checkbox id="customs-bonded" />
+                            <Checkbox
+                              id="customs-bonded"
+                              checked={wExtras.customsBonded}
+                              onCheckedChange={(c) => setWExtras((x) => ({ ...x, customsBonded: !!c }))}
+                            />
                             <Label htmlFor="customs-bonded">Customs Bonded Storage</Label>
                           </div>
                         </div>
@@ -573,13 +758,22 @@ export default function QuotePage() {
                         <Label htmlFor="additional-requirements">Additional Requirements</Label>
                         <Textarea
                           id="additional-requirements"
+                          name="additionalRequirements"
                           placeholder="Please specify any additional requirements or information..."
                           rows={3}
                         />
                       </div>
 
-                      <Button type="submit" className="w-full bg-primary hover:bg-primary/90">
-                        Submit Warehousing Quote Request <Send className="ml-2 h-4 w-4" />
+                      <Button
+                        type="submit"
+                        className="w-full bg-primary hover:bg-primary/90"
+                        disabled={quoteSending === "warehousing"}
+                      >
+                        {quoteSending === "warehousing" ? (
+                          "Sending..."
+                        ) : (
+                          <>Submit Warehousing Quote Request <Send className="ml-2 h-4 w-4" /></>
+                        )}
                       </Button>
                     </form>
                   </CardContent>

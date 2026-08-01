@@ -1,7 +1,11 @@
+"use client"
+
+import { useState, type FormEvent } from "react"
 import Navbar from "@/components/navbar"
 import Footer from "@/components/footer"
 import PageHero from "@/components/page-hero"
 import Image from "next/image"
+import { postForm, FormsApiError } from "@/lib/forms-api"
 import { Phone, Mail, Clock, MapPin, Send, Building, FileText } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -14,7 +18,47 @@ export default function ContactPage() {
   const whatsappMessage = "Hello DTL International, I would like assistance with your logistics services."
   const whatsappLink = `https://wa.me/260976789125?text=${encodeURIComponent(whatsappMessage)}`
   const whatsappLinkAlt = `https://wa.me/255740688688?text=${encodeURIComponent(whatsappMessage)}`
-  
+
+  const [firstName, setFirstName] = useState("")
+  const [lastName, setLastName] = useState("")
+  const [email, setEmail] = useState("")
+  const [phone, setPhone] = useState("")
+  const [company, setCompany] = useState("")
+  const [service, setService] = useState("")
+  const [message, setMessage] = useState("")
+  const [sending, setSending] = useState(false)
+
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault()
+    setSending(true)
+    try {
+      await postForm("/forms/contact", {
+        firstName,
+        lastName,
+        email,
+        phone,
+        company,
+        service,
+        message,
+      })
+      setFirstName("")
+      setLastName("")
+      setEmail("")
+      setPhone("")
+      setCompany("")
+      setService("")
+      setMessage("")
+      alert("Thank you for your message. We'll get back to you soon!")
+    } catch (err) {
+      alert(
+        err instanceof FormsApiError
+          ? err.message
+          : "Something went wrong. Please try again or email info@dtlinternational.co.za."
+      )
+    } finally {
+      setSending(false)
+    }
+  }
 
   const contactInfo = [
     {
@@ -96,35 +140,64 @@ export default function ContactPage() {
             <div>
               <p className="text-primary text-xs font-semibold tracking-[0.2em] uppercase mb-3">Message Us</p>
               <h2 className="text-3xl sm:text-4xl font-bold mb-6 tracking-tight leading-[1.1]">Send Us a Message</h2>
-              <form className="space-y-6">
+              <form className="space-y-6" onSubmit={handleSubmit}>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="space-y-2">
                     <Label htmlFor="firstName">First Name</Label>
-                    <Input id="firstName" placeholder="John" required />
+                    <Input
+                      id="firstName"
+                      placeholder="John"
+                      value={firstName}
+                      onChange={(e) => setFirstName(e.target.value)}
+                      required
+                    />
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="lastName">Last Name</Label>
-                    <Input id="lastName" placeholder="Doe" required />
+                    <Input
+                      id="lastName"
+                      placeholder="Doe"
+                      value={lastName}
+                      onChange={(e) => setLastName(e.target.value)}
+                      required
+                    />
                   </div>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="space-y-2">
                     <Label htmlFor="email">Email</Label>
-                    <Input id="email" type="email" placeholder="john@example.com" required />
+                    <Input
+                      id="email"
+                      type="email"
+                      placeholder="john@example.com"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      required
+                    />
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="phone">Phone</Label>
-                    <Input id="phone" placeholder="+1 (555) 000-0000" />
+                    <Input
+                      id="phone"
+                      placeholder="+1 (555) 000-0000"
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
+                    />
                   </div>
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="company">Company</Label>
-                  <Input id="company" placeholder="Your Company Name" />
+                  <Input
+                    id="company"
+                    placeholder="Your Company Name"
+                    value={company}
+                    onChange={(e) => setCompany(e.target.value)}
+                  />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="service">Service of Interest</Label>
-                  <Select>
-                    <SelectTrigger>
+                  <Select value={service} onValueChange={setService}>
+                    <SelectTrigger id="service">
                       <SelectValue placeholder="Select a service" />
                     </SelectTrigger>
                     <SelectContent>
@@ -144,11 +217,13 @@ export default function ContactPage() {
                     id="message"
                     placeholder="Please provide details about your logistics needs..."
                     rows={5}
+                    value={message}
+                    onChange={(e) => setMessage(e.target.value)}
                     required
                   />
                 </div>
-                <Button type="submit" className="w-full bg-primary hover:bg-primary/90">
-                  Send Message <Send className="ml-2 h-4 w-4" />
+                <Button type="submit" className="w-full bg-primary hover:bg-primary/90" disabled={sending}>
+                  {sending ? "Sending..." : <>Send Message <Send className="ml-2 h-4 w-4" /></>}
                 </Button>
               </form>
             </div>

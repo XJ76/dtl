@@ -28,6 +28,7 @@ import {
 import Navbar from "@/components/navbar"
 import Footer from "@/components/footer"
 import { useToast } from "@/hooks/use-toast"
+import { postForm, FormsApiError } from "@/lib/forms-api"
 
 const trainingPrograms = [
   { id: "women-in-stem", name: "Women in STEM Conference", price: 299, duration: "2 Days" },
@@ -85,12 +86,13 @@ export default function TrainingRegistrationPage() {
     marketingConsent: false,
   })
   const { toast } = useToast()
+  const [submitting, setSubmitting] = useState(false)
 
   const handleInputChange = (field: string, value: string | boolean) => {
     setFormData((prev) => ({ ...prev, [field]: value }))
   }
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
 
     if (!selectedProgram || !selectedSession || !formData.agreeTerms) {
@@ -102,32 +104,47 @@ export default function TrainingRegistrationPage() {
       return
     }
 
-    // Simulate form submission
-    toast({
-      title: "Registration Submitted!",
-      description: "We'll contact you within 24 hours to confirm your registration and payment details.",
-    })
-
-    // Reset form
-    setFormData({
-      firstName: "",
-      lastName: "",
-      email: "",
-      phone: "",
-      company: "",
-      position: "",
-      address: "",
-      city: "",
-      country: "",
-      experience: "",
-      dietaryRequirements: "",
-      specialNeeds: "",
-      paymentMethod: "",
-      agreeTerms: false,
-      marketingConsent: false,
-    })
-    setSelectedProgram("")
-    setSelectedSession("")
+    setSubmitting(true)
+    try {
+      await postForm("/forms/training", {
+        programId: selectedProgram,
+        session: selectedSession,
+        ...formData,
+      })
+      toast({
+        title: "Registration Submitted!",
+        description: "We'll contact you within 24 hours to confirm your registration and payment details.",
+      })
+      // Reset form
+      setFormData({
+        firstName: "",
+        lastName: "",
+        email: "",
+        phone: "",
+        company: "",
+        position: "",
+        address: "",
+        city: "",
+        country: "",
+        experience: "",
+        dietaryRequirements: "",
+        specialNeeds: "",
+        paymentMethod: "",
+        agreeTerms: false,
+        marketingConsent: false,
+      })
+      setSelectedProgram("")
+      setSelectedSession("")
+    } catch (err) {
+      toast({
+        title: "Submission failed",
+        description:
+          err instanceof FormsApiError ? err.message : "Please try again or contact training@dtlinternational.co.za.",
+        variant: "destructive",
+      })
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   const selectedProgramData = trainingPrograms.find((p) => p.id === selectedProgram)
@@ -442,9 +459,9 @@ export default function TrainingRegistrationPage() {
                 </CardContent>
               </Card>
 
-              <Button type="submit" size="lg" className="w-full">
+              <Button type="submit" size="lg" className="w-full" disabled={submitting}>
                 <CheckCircle className="mr-2 h-5 w-5" />
-                Submit Registration
+                {submitting ? "Submitting..." : "Submit Registration"}
               </Button>
             </form>
           </div>
